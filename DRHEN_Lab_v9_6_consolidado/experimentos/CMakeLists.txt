@@ -1,0 +1,10 @@
+# Experimentos de investigación (Hyena, pila congelada, 3DSC). Solo cabeceras: no modifican ni enlazan el laboratorio principal.
+file(GLOB DRHEN_EXP_SOURCES CONFIGURE_DEPENDS hyena/*.cpp 3dsc/*.cpp)
+foreach(src ${DRHEN_EXP_SOURCES})
+    get_filename_component(name ${src} NAME_WE)
+    add_executable(${name} ${src})
+    target_include_directories(${name} PRIVATE ${CMAKE_SOURCE_DIR}/include)
+    target_compile_features(${name} PRIVATE cxx_std_20)
+    find_package(Threads REQUIRED)
+    target_link_libraries(${name} PRIVATE Threads::Threads)
+endforeach()

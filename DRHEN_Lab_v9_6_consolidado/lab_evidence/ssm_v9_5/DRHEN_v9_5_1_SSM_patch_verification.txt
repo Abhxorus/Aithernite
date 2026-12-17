@@ -1,0 +1,9 @@
+Incremental patch: DRHEN_v9_5_1_SSM_multiscale_ablation_incremental.patch
+Base: DRHEN v9.5 (multiscale initialization patch applied)
+Check: git apply --check
+Result: PASS
+
+Cumulative patch: DRHEN_v9_5_SSM_multiscale_ablation.patch
+Base: clean DRHEN v9.4
+Check: git apply --check
+Result: PASS

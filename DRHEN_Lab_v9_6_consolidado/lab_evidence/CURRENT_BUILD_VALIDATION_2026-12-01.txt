@@ -1,0 +1,24 @@
+DRHEN SSM v9.5 current-source validation
+Date: 2026-12-01
+Environment: Linux x86_64, GCC 14.2, C++20, CMake, Release build. No CUDA/GPU.
+
+Build:
+- CMake configure: PASS
+- target drhen_ssm_bench_v2: PASS
+- targets ssm_tests and ssm_step_tests: PASS
+
+Tests:
+- CTest regex ^(ssm_tests|ssm_step_tests)$: 2/2 targets passed.
+- ssm_tests: 17/17 tests passed.
+- ssm_step_tests: 8/8 configurations passed; step() == forward(), max difference 0.000e+00.
+
+Smoke:
+Command:
+./build/drhen_ssm_bench_v2 --rapido --no-char --delays 4 --archs s --out /mnt/data/drhen_smoke_current --ssm-temporal-scales-no-dr-attenuation --copy-batch 2
+Result: process completed; 150 steps, one seed, batch 2, copy-4; 12.3125% symbol accuracy, 0% exact sequences.
+Interpretation: integration/start-up smoke only. Too few steps and one seed; not evidence of learning quality or convergence.
+
+Not tested here:
+- MSVC / Visual Studio on Windows.
+- CUDA/GPU or optimized BLAS kernels.
+- Full five-seed, five-task continual-learning experiment designed after the retention test.

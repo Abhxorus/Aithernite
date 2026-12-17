@@ -1,0 +1,11 @@
+DRHEN Gaming v0.1 verification
+
+- Python compileall: PASS
+- pytest: 3 passed
+- Mock connector smoke session: PASS
+- PPO training + optimizer update + checkpoint save/load: PASS
+- Separation of policy trajectory and privileged telemetry: PASS
+- ViZDoom runtime: NOT EXECUTED (vizdoom package is not installed in the build environment)
+- Aithernite direct checkpoint integration: NOT EXECUTED (no current Aithernite loader/API source was supplied to this build)
+
+Environment used for local checks: Python 3.11, NumPy available, PyTorch 2.10.0+cpu.

@@ -1,0 +1,38 @@
+Build: GCC 14.2, C++20, Release -O2, Linux
+Targets:
+- ssm_tests
+- ssm_step_tests
+- drhen_ssm_bench_v2
+- drhen_ssm_train_kernel_bench
+- drhen_ssm_parallel_train_bench
+
+CTest:
+100% tests passed, 0 tests failed out of 2
+
+ssm_tests:
+[ OK ] gradiente_coincide_con_diferencias_finitas_doble
+[ OK ] recurrencia_es_causal
+[ OK ] decaimiento_en_cero_uno
+[ OK ] dualidad_forma_matricial_coincide_con_recurrencia
+[ OK ] determinismo_misma_semilla
+[ OK ] float_y_double_coinciden_aproximadamente
+[ OK ] configuracion_invalida_lanza
+[ OK ] lm_gradiente_coincide_con_diferencias_finitas_doble
+[ OK ] lm_lote_independiente_por_secuencia
+[ OK ] lm_backward_paralelo_equivale_al_serial
+[ OK ] ssd_bloques_y_checkpoint_backward_equivalen_al_scan_secuencial
+[ OK ] lm_ssd_checkpoint_equivale_al_forward_backward_completo
+12/12 pruebas correctas
+
+ssm_step_tests:
+capas=1 d=16 H=2 P=4 N=4 K=3 L=40  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=60  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=1 L=30  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=2 L=30  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=4 L=30  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=1  max|diff|=0.000e+00  OK
+step == forward en todas las pruebas
+
+Smoke:
+--rapido --no-char --delays 4 --archs s --batch-threads 3
+La aplicación completó la ejecución de extremo a extremo.

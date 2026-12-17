@@ -1,0 +1,1 @@
+s101 T3 E_d32_L6_w16 params=37632 acc=0.605 paso90=-1 255 s

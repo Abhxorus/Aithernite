@@ -1,0 +1,2 @@
+eprop_symmetric:eprop_lr=0.001,eprop_adam=1
+eprop_random:eprop_lr=0.0003,eprop_adam=1

@@ -1,0 +1,54 @@
+{
+  "schema": "drhen.resource_profile.v2",
+  "model_file": "model_a.bin",
+  "model_file_bytes": 152406,
+  "network_reserved_bytes_estimate": 604862,
+  "memory_breakdown_bytes_estimate": {
+    "neurons": 16198,
+    "synapses": 524288,
+    "adjacency": 62448,
+    "structural_history": 0,
+    "plasticity_auxiliary": 1624,
+    "rng_and_parameters": 304
+  },
+  "process_working_set_before_bytes": 1843200,
+  "process_working_set_after_bytes": 2457600,
+  "process_peak_working_set_bytes": 2637824,
+  "active_neurons": 182,
+  "active_synapses": 4710,
+  "network_tick_benchmark": {
+    "ticks": 20000,
+    "elapsed_seconds": 0.109839571,
+    "nanoseconds_per_tick": 5491.97855
+  },
+  "agent_benchmark": {
+    "decisions": 200,
+    "warmup_decisions": 100,
+    "seed": 20261110,
+    "window_ticks": 40,
+    "input_count": 8,
+    "structural_enabled": false,
+    "config_provenance": "Network Params loaded from model; Skill Lab topology inferred; AgentConfig fields not serialized in DRHN are defaults",
+    "observation_pattern": "deterministic cyclic one-hot over inferred inputs; Agent sensor spike RNG remains active",
+    "reward_pattern": "1.0 every fourth measured decision; -0.25 otherwise",
+    "inference_synapses": 4710,
+    "training_synapses_start_after_warmup": 4710,
+    "training_synapses_end": 4710,
+    "synapses_grown_during_measurement": 0,
+    "synapses_pruned_during_measurement": 0,
+    "action_counts_inference": [49, 55, 41, 55],
+    "action_counts_training": [51, 39, 58, 52],
+    "inference": {"mean_us": 179.058295, "median_us": 124.416, "p95_us": 308.002, "p99_us": 780.05, "min_us": 111.097, "max_us": 2136.576},
+    "training_act_only": {"mean_us": 163.783865, "median_us": 143.485, "p95_us": 256.676, "p99_us": 362.524, "min_us": 121.672, "max_us": 812.699},
+    "reward_update_only": {"mean_us": 42.660335, "median_us": 37.967, "p95_us": 70.095, "p99_us": 154.762, "min_us": 26.21, "max_us": 283.816},
+    "training_act_plus_reward": {"mean_us": 206.4442, "median_us": 183.085, "p95_us": 317.557, "p99_us": 430.175, "min_us": 156.835, "max_us": 861.222}
+  },
+  "measurement_notes": [
+    "Network memory is estimated from container capacities and known payload sizes.",
+    "Allocator metadata and fragmentation are not included in the internal breakdown.",
+    "Process working set includes the executable, runtime and loaded dependencies.",
+    "Network tick benchmark measures Network::tick with no external input spikes.",
+    "Agent benchmark uses synthetic observations and inferred Skill Lab ports, not a GridWorld episode.",
+    "AgentConfig fields absent from DRHN serialization use documented defaults; results are not a reconstruction of an unknown original training config."
+  ]
+}

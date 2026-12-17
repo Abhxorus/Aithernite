@@ -1,0 +1,23 @@
+{
+  "experiment": "self_regulating_population_size",
+  "task": "navigate",
+  "episodes_per_group_seed": 200,
+  "seeds": 1,
+  "seed_start": 1,
+  "structural_policy": "StructuralFull",
+  "growth_gate": true,
+  "g_threshold": 0.45,
+  "required_consecutive": 2,
+  "evaluation_window": 20,
+  "structural_interval_ticks": 512,
+  "neuron_inactive_ticks": 20000,
+  "new_neurons_budget": 32,
+  "new_synapses_budget": 1024,
+  "correlation_threshold": 1.5,
+  "world": {"width": 8, "height": 8, "max_steps": 60},
+  "groups": [
+    {"id": "small", "hidden_e": 40, "hidden_i": 10},
+    {"id": "medium", "hidden_e": 120, "hidden_i": 30},
+    {"id": "large", "hidden_e": 240, "hidden_i": 60}
+  ]
+}

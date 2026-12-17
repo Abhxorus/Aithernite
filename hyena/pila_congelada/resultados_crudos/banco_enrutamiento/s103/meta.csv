@@ -1,0 +1,17 @@
+semilla,clave,valor
+103,tau_B,-149.006
+103,delta_B,28.3858
+103,tau_D,85.592
+103,delta_D,0.177356
+103,tau_G,-146.811
+103,delta_G,7.43745
+103,tau_A,0.992754
+103,delta_A,0.985761
+103,mem_A_bytes,24884
+103,mem_A_por_tarea_bytes,4224
+103,mem_B_por_tarea_bytes,264
+103,mem_D_por_tarea_bytes,512
+103,mem_D_estandarizacion_bytes,512
+103,latencia_A_us_por_prompt,0.082072
+103,latencia_D_us_por_prompt,641.943
+103,latencia_cerebro_us_por_secuencia,533.516

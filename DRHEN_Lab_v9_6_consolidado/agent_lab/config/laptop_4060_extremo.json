@@ -1,0 +1,54 @@
+{
+  "descripcion": "EXPERIMENTAL: modelo MoE de 30B (≈19 GB). No cabe en 8 GB: Ollama vuelca capas a RAM. Necesita ≥32 GB de RAM y irá mucho más lento. Úsalo solo tras el perfil seguro.",
+  "modelo": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "nombre": "qwen3-coder:30b",
+    "temperatura": 0.2,
+    "max_tokens": 1200,
+    "timeout_s": 1800,
+    "no_think": false,
+    "extra": {}
+  },
+  "sandbox": {
+    "modo": "docker",
+    "imagen": "python:3.12-slim",
+    "memoria": "512m",
+    "cpus": "1",
+    "pids": 128
+  },
+  "memoria": {
+    "dim": 1024,
+    "max_pistas": 16,
+    "pasadas": 3,
+    "umbral_fidelidad": 0.85,
+    "pasadas_refuerzo": 3,
+    "k_notas": 4,
+    "k_expertos": 3,
+    "contexto_max_chars": 1200
+  },
+  "experimento": {
+    "semillas": [
+      1
+    ],
+    "condiciones": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4"
+    ],
+    "tareas_por_ciclo": 5,
+    "sondeo_en_ciclos": [
+      2,
+      4,
+      6
+    ],
+    "sondeo_visto_n": 10,
+    "sondeo_transf_n": 4,
+    "deriva_ciclo": 5,
+    "max_turnos": 5,
+    "timeout_pruebas_s": 20,
+    "guardar_transcripciones": true,
+    "flujo_n": 30
+  }
+}

@@ -1,0 +1,32 @@
+s101 K=1000 base=Z0_misma_semilla (referencia) | T1(c0) 0.1369 | T2(c1) 0.3663 | ref 0.3663 [reproduce]
+s101 K=1000 base=sin_entrenar_misma_semilla (init de Z0) | T1(c0) 0.0344 | T2(c1) 0.0225 | ref 0.3663
+s101 K=1000 base=sin_entrenar_semilla_999 | T1(c0) 0.0444 | T2(c1) 0.0887 | ref 0.3663
+s101 K=1000 base=Z0_otra_semilla (entrenada en T1) | T1(c0) 0.1138 | T2(c1) 0.0800 | ref 0.3663
+s101 K=3000 base=Z0_misma_semilla (referencia) | T1(c0) 0.2762 | T2(c1) 0.3925 | ref 0.3925 [reproduce]
+s101 K=3000 base=sin_entrenar_misma_semilla (init de Z0) | T1(c0) 0.0912 | T2(c1) 0.1325 | ref 0.3925
+s101 K=3000 base=sin_entrenar_semilla_999 | T1(c0) 0.0537 | T2(c1) 0.0825 | ref 0.3925
+s101 K=3000 base=Z0_otra_semilla (entrenada en T1) | T1(c0) 0.0950 | T2(c1) 0.0850 | ref 0.3925
+s101 scratch-delta-disperso base=Z0_misma_semilla (referencia) | T2(c1) 0.6088 | ref 0.6088
+s101 scratch-densa base=Z0_misma_semilla (referencia) | T2(c1) 0.6088 | ref 0.6088 | bit-igual a F: 1
+s101 scratch-delta-disperso base=sin_entrenar_misma_semilla (init de Z0) | T2(c1) 0.6088 | ref 0.6088
+s101 scratch-densa base=sin_entrenar_misma_semilla (init de Z0) | T2(c1) 0.6088 | ref 0.6088 | bit-igual a F: 1
+s101 scratch-delta-disperso base=sin_entrenar_semilla_999 | T2(c1) 0.6088 | ref 0.6088
+s101 scratch-densa base=sin_entrenar_semilla_999 | T2(c1) 0.6088 | ref 0.6088 | bit-igual a F: 1
+s101 scratch-delta-disperso base=Z0_otra_semilla (entrenada en T1) | T2(c1) 0.6088 | ref 0.6088
+s101 scratch-densa base=Z0_otra_semilla (entrenada en T1) | T2(c1) 0.6088 | ref 0.6088 | bit-igual a F: 1
+s102 K=1000 base=Z0_misma_semilla (referencia) | T1(c0) 0.3656 | T2(c1) 0.4163 | ref 0.4163 [reproduce]
+s102 K=1000 base=sin_entrenar_misma_semilla (init de Z0) | T1(c0) 0.0719 | T2(c1) 0.0887 | ref 0.4163
+s102 K=1000 base=sin_entrenar_semilla_999 | T1(c0) 0.0606 | T2(c1) 0.0975 | ref 0.4163
+s102 K=1000 base=Z0_otra_semilla (entrenada en T1) | T1(c0) 0.0944 | T2(c1) 0.0887 | ref 0.4163
+s102 K=3000 base=Z0_misma_semilla (referencia) | T1(c0) 0.4000 | T2(c1) 0.4475 | ref 0.4475 [reproduce]
+s102 K=3000 base=sin_entrenar_misma_semilla (init de Z0) | T1(c0) 0.1444 | T2(c1) 0.1588 | ref 0.4475
+s102 K=3000 base=sin_entrenar_semilla_999 | T1(c0) 0.0619 | T2(c1) 0.0963 | ref 0.4475
+s102 K=3000 base=Z0_otra_semilla (entrenada en T1) | T1(c0) 0.1081 | T2(c1) 0.0725 | ref 0.4475
+s102 scratch-delta-disperso base=Z0_misma_semilla (referencia) | T2(c1) 0.6075 | ref 0.6075
+s102 scratch-densa base=Z0_misma_semilla (referencia) | T2(c1) 0.6075 | ref 0.6075 | bit-igual a F: 1
+s102 scratch-delta-disperso base=sin_entrenar_misma_semilla (init de Z0) | T2(c1) 0.6075 | ref 0.6075
+s102 scratch-densa base=sin_entrenar_misma_semilla (init de Z0) | T2(c1) 0.6075 | ref 0.6075 | bit-igual a F: 1
+s102 scratch-delta-disperso base=sin_entrenar_semilla_999 | T2(c1) 0.6075 | ref 0.6075
+s102 scratch-densa base=sin_entrenar_semilla_999 | T2(c1) 0.6075 | ref 0.6075 | bit-igual a F: 1
+s102 scratch-delta-disperso base=Z0_otra_semilla (entrenada en T1) | T2(c1) 0.6075 | ref 0.6075
+s102 scratch-densa base=Z0_otra_semilla (entrenada en T1) | T2(c1) 0.6075 | ref 0.6075 | bit-igual a F: 1

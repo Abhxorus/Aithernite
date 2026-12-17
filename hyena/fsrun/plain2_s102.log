@@ -1,0 +1,7 @@
+estrategia plain semilla 102 capas 2 d 32 cabezas 1 parámetros 13248 pasos/fase 3000
+fase 1 (copy-48) entrenada en 30 s: 1.000 0.438 0.120 0.355 0.098
+fase 2 (copy-128) entrenada en 98 s: 0.242 1.000 0.112 0.138 0.106
+fase 3 (copia-inversa) entrenada en 27 s: 0.084 0.196 1.000 0.114 0.174
+fase 4 (asociacion) entrenada en 27 s: 0.516 0.287 0.116 0.613 0.138
+fase 5 (recuperacion) entrenada en 24 s: 0.009 0.169 0.096 0.098 1.000
+RESUMEN precisión final media 0.275 olvido medio 0.810 congelado verificado: n/a

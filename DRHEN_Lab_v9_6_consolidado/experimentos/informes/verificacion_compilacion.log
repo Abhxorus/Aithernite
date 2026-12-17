@@ -1,0 +1,275 @@
+[  2%] Building CXX object CMakeFiles/drhen_core.dir/src/network.cpp.o
+[  2%] Building CXX object CMakeFiles/drhen_cl_bench.dir/apps/drhen_cl_bench.cpp.o
+[  3%] Building CXX object CMakeFiles/drhen_core.dir/src/neuron_types.cpp.o
+[  4%] Building CXX object CMakeFiles/drhen_core.dir/src/topology.cpp.o
+[  5%] Linking CXX static library libdrhen_core.a
+[  5%] Linking CXX executable drhen_cl_bench
+[  5%] Built target drhen_cl_bench
+[  6%] Building CXX object CMakeFiles/drhen_cl_stress.dir/apps/drhen_cl_stress.cpp.o
+[  6%] Built target drhen_core
+[  7%] Building CXX object CMakeFiles/drhen_identity_bench.dir/apps/drhen_identity_bench.cpp.o
+[  8%] Linking CXX executable drhen_identity_bench
+[  8%] Built target drhen_identity_bench
+[  9%] Building CXX object CMakeFiles/drhen_regulator_bench.dir/apps/drhen_regulator_bench.cpp.o
+[ 10%] Linking CXX executable drhen_cl_stress
+[ 10%] Built target drhen_cl_stress
+[ 11%] Building CXX object experimentos/CMakeFiles/drhen_derive.dir/3dsc/drhen_derive.cpp.o
+[ 12%] Linking CXX executable drhen_regulator_bench
+[ 12%] Built target drhen_regulator_bench
+[ 13%] Building CXX object experimentos/CMakeFiles/drhen_derive2.dir/3dsc/drhen_derive2.cpp.o
+[ 14%] Linking CXX executable drhen_derive
+[ 14%] Built target drhen_derive
+[ 15%] Building CXX object experimentos/CMakeFiles/drhen_derive3.dir/3dsc/drhen_derive3.cpp.o
+[ 16%] Linking CXX executable drhen_derive2
+[ 16%] Built target drhen_derive2
+[ 17%] Building CXX object experimentos/CMakeFiles/drhen_memdim_test.dir/3dsc/drhen_memdim_test.cpp.o
+[ 18%] Linking CXX executable drhen_derive3
+[ 18%] Built target drhen_derive3
+[ 19%] Building CXX object experimentos/CMakeFiles/drhen_minsize.dir/3dsc/drhen_minsize.cpp.o
+[ 20%] Linking CXX executable drhen_memdim_test
+[ 20%] Built target drhen_memdim_test
+[ 21%] Building CXX object experimentos/CMakeFiles/drhen_portab.dir/3dsc/drhen_portab.cpp.o
+[ 22%] Linking CXX executable drhen_minsize
+[ 22%] Built target drhen_minsize
+[ 23%] Building CXX object experimentos/CMakeFiles/drhen_route_bench.dir/3dsc/drhen_route_bench.cpp.o
+[ 24%] Linking CXX executable drhen_portab
+[ 24%] Built target drhen_portab
+[ 25%] Building CXX object experimentos/CMakeFiles/drhen_route_bench2.dir/3dsc/drhen_route_bench2.cpp.o
+[ 26%] Linking CXX executable drhen_route_bench
+[ 26%] Built target drhen_route_bench
+[ 27%] Building CXX object experimentos/CMakeFiles/drhen_route_bench2_it1.dir/3dsc/drhen_route_bench2_it1.cpp.o
+[ 27%] Linking CXX executable drhen_route_bench2
+[ 27%] Built target drhen_route_bench2
+[ 28%] Building CXX object experimentos/CMakeFiles/diag_hyena.dir/hyena/diag_hyena.cpp.o
+[ 29%] Linking CXX executable drhen_route_bench2_it1
+[ 29%] Built target drhen_route_bench2_it1
+[ 30%] Building CXX object experimentos/CMakeFiles/drhen_freeze_stack.dir/hyena/drhen_freeze_stack.cpp.o
+[ 31%] Linking CXX executable diag_hyena
+[ 31%] Built target diag_hyena
+[ 32%] Building CXX object experimentos/CMakeFiles/drhen_freeze_stack_v1.dir/hyena/drhen_freeze_stack_v1.cpp.o
+[ 33%] Linking CXX executable drhen_freeze_stack
+[ 33%] Built target drhen_freeze_stack
+[ 33%] Building CXX object experimentos/CMakeFiles/drhen_freeze_stack_v2.dir/hyena/drhen_freeze_stack_v2.cpp.o
+[ 34%] Linking CXX executable drhen_freeze_stack_v1
+[ 34%] Built target drhen_freeze_stack_v1
+[ 35%] Building CXX object experimentos/CMakeFiles/drhen_hyena_multitask.dir/hyena/drhen_hyena_multitask.cpp.o
+[ 36%] Linking CXX executable drhen_freeze_stack_v2
+[ 36%] Built target drhen_freeze_stack_v2
+[ 37%] Building CXX object CMakeFiles/drhen_sim.dir/src/gridworld.cpp.o
+[ 38%] Building CXX object CMakeFiles/drhen_sim.dir/src/skill_world.cpp.o
+[ 39%] Linking CXX executable drhen_hyena_multitask
+[ 39%] Built target drhen_hyena_multitask
+[ 40%] Building CXX object CMakeFiles/drhen_sim.dir/src/agent.cpp.o
+[ 41%] Building CXX object CMakeFiles/drhen_sim.dir/src/experiment.cpp.o
+[ 42%] Linking CXX static library libdrhen_sim.a
+[ 42%] Built target drhen_sim
+[ 44%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/coding.cpp.o
+[ 44%] Building CXX object CMakeFiles/drhen_train.dir/apps/drhen_train.cpp.o
+[ 45%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/brain.cpp.o
+[ 46%] Linking CXX executable drhen_train
+[ 46%] Built target drhen_train
+[ 47%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/mlp_brain.cpp.o
+[ 48%] Building CXX object CMakeFiles/drhen_bench.dir/apps/drhen_bench.cpp.o
+[ 49%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/event_engine.cpp.o
+[ 50%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/architectures.cpp.o
+[ 51%] Linking CXX executable drhen_bench
+[ 51%] Built target drhen_bench
+[ 52%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/tasks.cpp.o
+[ 53%] Building CXX object CMakeFiles/drhen_lab.dir/apps/drhen_lab.cpp.o
+[ 54%] Building CXX object CMakeFiles/drhen_archlab.dir/src/lab/experiment_manager.cpp.o
+[ 55%] Linking CXX executable drhen_lab
+[ 55%] Built target drhen_lab
+[ 56%] Building CXX object CMakeFiles/drhen_profile.dir/apps/drhen_profile.cpp.o
+[ 57%] Linking CXX static library libdrhen_archlab.a
+[ 57%] Built target drhen_archlab
+[ 58%] Building CXX object CMakeFiles/drhen_episode_profile.dir/apps/drhen_episode_profile.cpp.o
+[ 59%] Linking CXX executable drhen_profile
+[ 59%] Built target drhen_profile
+[ 60%] Building CXX object CMakeFiles/core_tests.dir/tests/core_tests.cpp.o
+[ 61%] Linking CXX executable drhen_episode_profile
+[ 61%] Built target drhen_episode_profile
+[ 62%] Building CXX object CMakeFiles/env_tests.dir/tests/env_tests.cpp.o
+[ 63%] Linking CXX executable env_tests
+[ 63%] Built target env_tests
+[ 64%] Building CXX object CMakeFiles/learning_tests.dir/tests/learning_tests.cpp.o
+[ 65%] Linking CXX executable core_tests
+[ 65%] Built target core_tests
+[ 66%] Building CXX object CMakeFiles/skill_world_tests.dir/tests/skill_world_tests.cpp.o
+[ 67%] Linking CXX executable learning_tests
+[ 67%] Built target learning_tests
+[ 68%] Building CXX object CMakeFiles/inference_tests.dir/tests/inference_tests.cpp.o
+[ 69%] Linking CXX executable skill_world_tests
+[ 69%] Built target skill_world_tests
+[ 70%] Building CXX object CMakeFiles/delay_tests.dir/tests/delay_tests.cpp.o
+[ 71%] Linking CXX executable inference_tests
+[ 71%] Built target inference_tests
+[ 71%] Building CXX object CMakeFiles/arch_lab_tests.dir/tests/arch_lab_tests.cpp.o
+[ 72%] Linking CXX executable delay_tests
+[ 72%] Built target delay_tests
+[ 73%] Building CXX object CMakeFiles/tf_tests.dir/tests/tf_tests.cpp.o
+[ 74%] Linking CXX executable arch_lab_tests
+[ 74%] Built target arch_lab_tests
+[ 75%] Building CXX object CMakeFiles/ssm_tests.dir/tests/ssm_tests.cpp.o
+[ 76%] Linking CXX executable tf_tests
+[ 76%] Built target tf_tests
+[ 77%] Building CXX object CMakeFiles/ssm_step_tests.dir/tests/ssm_step_tests.cpp.o
+[ 78%] Linking CXX executable ssm_step_tests
+[ 78%] Built target ssm_step_tests
+[ 79%] Building CXX object CMakeFiles/hyena_tests.dir/tests/hyena_tests.cpp.o
+[ 80%] Linking CXX executable ssm_tests
+[ 80%] Built target ssm_tests
+[ 81%] Building CXX object CMakeFiles/hyena_stack_tests.dir/tests/hyena_stack_tests.cpp.o
+[ 82%] Linking CXX executable hyena_tests
+[ 82%] Built target hyena_tests
+[ 83%] Building CXX object CMakeFiles/drhen_arch_lab.dir/apps/drhen_arch_lab.cpp.o
+[ 84%] Linking CXX executable hyena_stack_tests
+[ 84%] Built target hyena_stack_tests
+[ 85%] Building CXX object CMakeFiles/drhen_tf_nextchar.dir/apps/drhen_tf_nextchar.cpp.o
+[ 86%] Linking CXX executable drhen_arch_lab
+[ 86%] Built target drhen_arch_lab
+[ 87%] Building CXX object CMakeFiles/drhen_seq_bench.dir/apps/drhen_seq_bench.cpp.o
+[ 87%] Linking CXX executable drhen_tf_nextchar
+[ 87%] Built target drhen_tf_nextchar
+[ 88%] Building CXX object CMakeFiles/drhen_ssm_bench.dir/apps/drhen_ssm_bench.cpp.o
+[ 89%] Linking CXX executable drhen_seq_bench
+[ 89%] Built target drhen_seq_bench
+[ 90%] Building CXX object CMakeFiles/drhen_ssm_bench_v2.dir/apps/drhen_ssm_bench_v2.cpp.o
+[ 91%] Linking CXX executable drhen_ssm_bench
+[ 91%] Built target drhen_ssm_bench
+[ 92%] Building CXX object CMakeFiles/drhen_ssm_gen_bench.dir/apps/drhen_ssm_gen_bench.cpp.o
+In file included from /usr/include/c++/13/algorithm:60,
+                 from /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:14,
+                 from /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:5,
+                 from /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/hyena/hyena_lm.hpp:19,
+                 from /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:10:
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:214:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22,
+    inlined from '{anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:289:72,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:61:36,
+    inlined from 'constexpr std::enable_if_t<is_invocable_r_v<_Res, _Callable, _Args ...>, _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:111:28,
+    inlined from 'static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>; _ArgTypes = {long int}]' at /usr/include/c++/13/bits/std_function.h:290:30:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743523953737728 and 18446744073709551360 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:215:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22,
+    inlined from '{anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:289:72,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:61:36,
+    inlined from 'constexpr std::enable_if_t<is_invocable_r_v<_Res, _Callable, _Args ...>, _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:111:28,
+    inlined from 'static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>; _ArgTypes = {long int}]' at /usr/include/c++/13/bits/std_function.h:290:30:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743523953737728 and 18446744073709551360 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:216:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22,
+    inlined from '{anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:289:72,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:61:36,
+    inlined from 'constexpr std::enable_if_t<is_invocable_r_v<_Res, _Callable, _Args ...>, _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:111:28,
+    inlined from 'static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>; _ArgTypes = {long int}]' at /usr/include/c++/13/bits/std_function.h:290:30:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743523953737728 and 18446744073709551360 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:218:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22,
+    inlined from '{anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:289:72,
+    inlined from 'constexpr _Res std::__invoke_impl(__invoke_other, _Fn&&, _Args&& ...) [with _Res = void; _Fn = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:61:36,
+    inlined from 'constexpr std::enable_if_t<is_invocable_r_v<_Res, _Callable, _Args ...>, _Res> std::__invoke_r(_Callable&&, _Args&& ...) [with _Res = void; _Callable = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>&; _Args = {long int}]' at /usr/include/c++/13/bits/invoke.h:111:28,
+    inlined from 'static _Res std::_Function_handler<_Res(_ArgTypes ...), _Functor>::_M_invoke(const std::_Any_data&, _ArgTypes&& ...) [with _Res = void; _Functor = {anonymous}::run_copy<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, int, long int)::<lambda(long int)>; _ArgTypes = {long int}]' at /usr/include/c++/13/bits/std_function.h:290:30:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743523953737728 and 18446744073709551360 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:214:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446742355722633216 and 18446744073709550816 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:215:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446742355722633216 and 18446744073709550816 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:216:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446742355722633216 and 18446744073709550816 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:217:23,
+    inlined from 'std::pair<double, double> {anonymous}::eval_copy(M&, uint64_t, int, int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:242:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446742355722633216 and 18446744073709550816 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+[ 93%] Linking CXX executable drhen_ssm_gen_bench
+[ 93%] Built target drhen_ssm_gen_bench
+[ 94%] Building CXX object CMakeFiles/drhen_ssm_train_kernel_bench.dir/apps/drhen_ssm_train_kernel_bench.cpp.o
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:214:23,
+    inlined from 'long int {anonymous}::train(M&, const Schedule&, int, int, Sample, std::function<void(long int)>) [with M = drhen::tf::GRULM<float>; Sample = run_char<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, long int)::<lambda(std::vector<int>&, std::vector<int>&, std::vector<unsigned char>&)>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:151:22,
+    inlined from '{anonymous}::Row {anonymous}::run_char(M&, Arch, uint64_t, long int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:202:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743798831644672 and 18446744073709551488 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:218:23,
+    inlined from 'long int {anonymous}::train(M&, const Schedule&, int, int, Sample, std::function<void(long int)>) [with M = drhen::tf::GRULM<float>; Sample = run_char<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, long int)::<lambda(std::vector<int>&, std::vector<int>&, std::vector<unsigned char>&)>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:151:22,
+    inlined from '{anonymous}::Row {anonymous}::run_char(M&, Arch, uint64_t, long int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:202:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743798831644672 and 18446744073709551488 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+In function 'constexpr typename __gnu_cxx::__enable_if<std::__is_scalar<_Tp>::__value, void>::__type std::__fill_a1(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]',
+    inlined from 'constexpr void std::__fill_a(_FIte, _FIte, const _Tp&) [with _FIte = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:977:21,
+    inlined from 'constexpr void std::fill(_ForwardIterator, _ForwardIterator, const _Tp&) [with _ForwardIterator = float*; _Tp = float]' at /usr/include/c++/13/bits/stl_algobase.h:1007:20,
+    inlined from 'void drhen::tf::detail::mm(const T*, const T*, T*, int, int, int, bool) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/tiny_gpt.hpp:73:24,
+    inlined from 'T drhen::tf::GRULM<T>::forward(const int*, const int*, int, int, const uint8_t*) [with T = float]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/include/drhen/tf/models.hpp:217:23,
+    inlined from 'long int {anonymous}::train(M&, const Schedule&, int, int, Sample, std::function<void(long int)>) [with M = drhen::tf::GRULM<float>; Sample = run_char<drhen::tf::GRULM<float> >(drhen::tf::GRULM<float>&, Arch, uint64_t, long int)::<lambda(std::vector<int>&, std::vector<int>&, std::vector<unsigned char>&)>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:151:22,
+    inlined from '{anonymous}::Row {anonymous}::run_char(M&, Arch, uint64_t, long int) [with M = drhen::tf::GRULM<float>]' at /tmp/claude-0/-home-claude/2ad1f131-18b7-5d06-88bb-377886fc6e77/scratchpad/hy/ent_lab/DRHEN_Lab_v9_6_consolidado/apps/drhen_ssm_bench_v2.cpp:202:22:
+/usr/include/c++/13/bits/stl_algobase.h:931:18: warning: 'void* __builtin_memset(void*, int, long unsigned int)' specified bound between 18446743798831644672 and 18446744073709551488 exceeds maximum object size 9223372036854775807 [-Wstringop-overflow=]
+  931 |         *__first = __tmp;
+      |         ~~~~~~~~~^~~~~~~
+[ 95%] Linking CXX executable drhen_ssm_bench_v2
+[ 95%] Built target drhen_ssm_bench_v2
+[ 96%] Building CXX object CMakeFiles/drhen_ssm_parallel_train_bench.dir/apps/drhen_ssm_parallel_train_bench.cpp.o
+[ 97%] Linking CXX executable drhen_ssm_train_kernel_bench
+[ 97%] Built target drhen_ssm_train_kernel_bench
+[ 98%] Building CXX object CMakeFiles/drhen_cost_bench.dir/apps/drhen_cost_bench.cpp.o
+[ 99%] Linking CXX executable drhen_cost_bench
+[ 99%] Built target drhen_cost_bench
+[100%] Linking CXX executable drhen_ssm_parallel_train_bench
+[100%] Built target drhen_ssm_parallel_train_bench

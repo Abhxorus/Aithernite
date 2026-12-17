@@ -1,0 +1,4 @@
+semilla 101 n=39808 prunables=34848 presupuesto K=1000 (PackNet30 asigno 7320 a T2)
+Z0 cargado de derrun/s101/Z0.bin (hash e95133098e27166c) 0 s: T1 1.0000 | T2=asociacion (cabeza 0) 0.2863 | T2 (cabeza 1 sin entrenar) 0.0963
+Z1[scratch] K=0 modificados 0 | Z1 en T1 0.0131 | Z1 en T2 0.6088 | 208 s | integridad 111111
+Z1[grad] K=1000 modificados 1000 | Z1 en T1 0.1369 | Z1 en T2 0.3663 | 212 s | integridad 111111

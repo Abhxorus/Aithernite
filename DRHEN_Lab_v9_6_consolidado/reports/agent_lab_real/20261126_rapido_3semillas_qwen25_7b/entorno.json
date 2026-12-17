@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-11-26 18:22:09",
+ "sistema": "Windows-11-10.0.26200-SP0",
+ "python": "3.12.10",
+ "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+ "simulado": false,
+ "modelo": {
+  "base_url": "http://127.0.0.1:11434/v1",
+  "nombre": "qwen2.5:7b",
+  "temperatura": 0.2,
+  "max_tokens": 1200,
+  "timeout_s": 600,
+  "no_think": false,
+  "extra": {}
+ },
+ "sandbox": {
+  "modo": "local",
+  "permitir_sin_aislamiento": true
+ },
+ "cpu_logicas": 20,
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 5151 MiB, 621.01"
+}

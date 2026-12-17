@@ -1,0 +1,33 @@
+semilla_delta,K,base,T1_cabeza0,T2_cabeza1,T2_referencia_A3,reproduce_referencia,params_distintos_de_base_tras_aplicar,bytes_delta,bytes_base_necesaria
+101,1000,"Z0_misma_semilla (referencia)",0.136875,0.36625,0.36625,1,1576,12616,159232
+101,1000,"sin_entrenar_misma_semilla (init de Z0)",0.034375,0.0225,0.36625,0,1576,12616,0
+101,1000,"sin_entrenar_semilla_999",0.044375,0.08875,0.36625,0,1576,12616,0
+101,1000,"Z0_otra_semilla (entrenada en T1)",0.11375,0.08,0.36625,0,1576,12616,159232
+101,3000,"Z0_misma_semilla (referencia)",0.27625,0.3925,0.3925,1,3576,28616,159232
+101,3000,"sin_entrenar_misma_semilla (init de Z0)",0.09125,0.1325,0.3925,0,3576,28616,0
+101,3000,"sin_entrenar_semilla_999",0.05375,0.0825,0.3925,0,3576,28616,0
+101,3000,"Z0_otra_semilla (entrenada en T1)",0.095,0.085,0.3925,0,3576,28616,159232
+101,desde_cero_delta_disperso,"Z0_misma_semilla (referencia)",0.013125,0.60875,0.60875,1,39808,304392,159232
+101,desde_cero_densa_completa,"Z0_misma_semilla (referencia)",0.013125,0.60875,0.60875,1,39808,159232,0
+101,desde_cero_delta_disperso,"sin_entrenar_misma_semilla (init de Z0)",0.013125,0.60875,0.60875,1,39808,304392,0
+101,desde_cero_densa_completa,"sin_entrenar_misma_semilla (init de Z0)",0.013125,0.60875,0.60875,1,39808,159232,0
+101,desde_cero_delta_disperso,"sin_entrenar_semilla_999",0.013125,0.60875,0.60875,1,39808,304392,0
+101,desde_cero_densa_completa,"sin_entrenar_semilla_999",0.013125,0.60875,0.60875,1,39808,159232,0
+101,desde_cero_delta_disperso,"Z0_otra_semilla (entrenada en T1)",0.013125,0.60875,0.60875,1,39808,304392,159232
+101,desde_cero_densa_completa,"Z0_otra_semilla (entrenada en T1)",0.013125,0.60875,0.60875,1,39808,159232,0
+102,1000,"Z0_misma_semilla (referencia)",0.365625,0.41625,0.41625,1,1576,12616,159232
+102,1000,"sin_entrenar_misma_semilla (init de Z0)",0.071875,0.08875,0.41625,0,1576,12616,0
+102,1000,"sin_entrenar_semilla_999",0.060625,0.0975,0.41625,0,1576,12616,0
+102,1000,"Z0_otra_semilla (entrenada en T1)",0.094375,0.08875,0.41625,0,1576,12616,159232
+102,3000,"Z0_misma_semilla (referencia)",0.4,0.4475,0.4475,1,3576,28616,159232
+102,3000,"sin_entrenar_misma_semilla (init de Z0)",0.144375,0.15875,0.4475,0,3576,28616,0
+102,3000,"sin_entrenar_semilla_999",0.061875,0.09625,0.4475,0,3576,28616,0
+102,3000,"Z0_otra_semilla (entrenada en T1)",0.108125,0.0725,0.4475,0,3576,28616,159232
+102,desde_cero_delta_disperso,"Z0_misma_semilla (referencia)",0.025,0.6075,0.6075,1,39808,304392,159232
+102,desde_cero_densa_completa,"Z0_misma_semilla (referencia)",0.025,0.6075,0.6075,1,39808,159232,0
+102,desde_cero_delta_disperso,"sin_entrenar_misma_semilla (init de Z0)",0.025,0.6075,0.6075,1,39808,304392,0
+102,desde_cero_densa_completa,"sin_entrenar_misma_semilla (init de Z0)",0.025,0.6075,0.6075,1,39808,159232,0
+102,desde_cero_delta_disperso,"sin_entrenar_semilla_999",0.025,0.6075,0.6075,1,39808,304392,0
+102,desde_cero_densa_completa,"sin_entrenar_semilla_999",0.025,0.6075,0.6075,1,39808,159232,0
+102,desde_cero_delta_disperso,"Z0_otra_semilla (entrenada en T1)",0.025,0.6075,0.6075,1,39808,304392,159232
+102,desde_cero_densa_completa,"Z0_otra_semilla (entrenada en T1)",0.025,0.6075,0.6075,1,39808,159232,0

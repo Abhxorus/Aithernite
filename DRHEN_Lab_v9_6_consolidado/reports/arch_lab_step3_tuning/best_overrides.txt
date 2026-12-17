@@ -1,0 +1,5 @@
+readout_binned_delays:readout_lr=0.01,bins=8
+stab_entropy:entropy=0.003,readout_lr=0.01
+stab_lrdecay:decay=3000,readout_lr=0.01
+stab_netanneal:anneal=3000,readout_lr=0.01
+stab_all:entropy=0.03,decay=1000,anneal=1000

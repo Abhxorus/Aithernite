@@ -1,0 +1,25 @@
+{
+  "lab": "DRHEN Neural Architecture Lab",
+  "brain_format": "DRHN v7",
+  "seeds": 4,
+  "seed_start": 101,
+  "skill_train_episodes": 300,
+  "skill_eval_episodes": 40,
+  "decision_train_episodes": 1500,
+  "decision_eval_episodes": 100,
+  "curve_points": 10,
+  "curve_eval_episodes": 0,
+  "rolling_window": 50,
+  "learned_threshold": 0.8,
+  "tasks": ["temporal_order", "temporal_interval", "xor", "xor_and", "collect_return"],
+  "noise_conditions": [
+    {"name": "clean", "drop_prob": 0, "jitter": 0, "background_rate": 0}
+  ],
+  "architectures": [
+    {"name": "stab_netanneal", "description": "readout_binned_delays + plasticidad de la red decreciente", "encoder": "rate", "max_rate": 0.25, "period": 8, "max_latency": 7, "decoder": "count", "delay_in_hidden": [1, 4], "delay_hidden_hidden": [1, 8], "delay_hidden_output": [1, 4], "legacy_agent": false, "non_spiking": false, "lr": 0.008, "target_hz": 5, "readout": true, "freeze_network": false, "readout_lr": 0.003, "readout_bins": 4, "readout_entropy": 0, "readout_lr_decay": 0, "network_anneal": 300, "train_drop": 0}
+  ],
+  "common": {"window_ticks": 40, "decision_window_ticks": 120, "hidden_excitatory": 120, "hidden_inhibitory": 30, "group_size": 5, "tau_m": 20, "lr": 0.008, "target_hz_hidden": 5, "action_specific_credit": true},
+  "seed_protocol": "brain seed = replica seed (same wiring across architectures); environment seeds derived per task and replica, shared by all architectures",
+  "threads": 2,
+  "compiler": "gcc 13.3"
+}

@@ -1,0 +1,17 @@
+DRHEN SSM v9.5 reconstructed laboratory source
+Snapshot date: 2026-12-01
+
+Reconstruction chain:
+1. Base source: DRHEN_v9_1_SSM_Paso2.zip
+2. Overlay: DRHEN_v9_2_SSM_step.zip
+3. Applied patch in order: DRHEN_v9_3_SSM_checkpoint_ssd.patch
+4. Applied patch in order: DRHEN_v9_4_SSM_batch_parallel.patch
+5. Applied patch in order: DRHEN_v9_5_SSM_multiscale_ablation.patch
+
+Each patch was checked with `patch --dry-run -p1` before application.
+The incremental v9.5.1 patch was not overlaid again: its relevant CLI/mode changes
+are already present in the v9.5 source tree; applying it blindly would duplicate hunks.
+
+Current default behaviour remains unchanged unless experimental flags are passed.
+The experimental multiscale modes are controlled by temporal_scale_init:
+0 = base; 1 = multiscale with dr-input attenuation; 2 = multiscale without dr-input attenuation.

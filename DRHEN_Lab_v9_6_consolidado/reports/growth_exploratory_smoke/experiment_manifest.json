@@ -1,0 +1,19 @@
+{
+  "schema": "DRHN_V6_ABCD",
+  "seed": 17,
+  "episodes_per_task": 80,
+  "retention_episodes": 10,
+  "exploratory_growth": true,
+  "exploratory_correlation_threshold": 1.5,
+  "exploratory_structural_interval_ticks": 512,
+  "exploratory_new_neurons_budget": 32,
+  "exploratory_new_synapses_budget": 1024,
+  "exploratory_max_new_synapses_per_event": 4,
+  "tasks": ["navigate","avoid","collect_return","moving_hazard"],
+  "groups": [
+    {"group": "A", "policy": 0, "description": "STDP + dopamina; topología fija (línea base v5)", "model": "model_A.bin"},
+    {"group": "B", "policy": 9, "description": "STDP + dopamina + poda sináptica y neuronal", "model": "model_B.bin"},
+    {"group": "C", "policy": 6, "description": "STDP + dopamina + sinaptogénesis y neurogénesis", "model": "model_C.bin"},
+    {"group": "D", "policy": 15, "description": "STDP + dopamina + crecimiento y poda completos", "model": "model_D.bin"}
+  ]
+}

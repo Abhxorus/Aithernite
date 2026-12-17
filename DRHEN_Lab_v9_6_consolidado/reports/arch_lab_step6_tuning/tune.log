@@ -1,0 +1,30 @@
+ann_counts         mlp_lr=0.001,mlp_hidden=32    35.3
+ann_counts         mlp_lr=0.001,mlp_hidden=64    36.3
+ann_counts         mlp_lr=0.003,mlp_hidden=32    36.8
+ann_counts         mlp_lr=0.003,mlp_hidden=64    36.7
+ann_counts         mlp_lr=0.01,mlp_hidden=32     28.9
+ann_counts         mlp_lr=0.01,mlp_hidden=64     22.9
+ann_raster         mlp_lr=0.001,mlp_hidden=32    33.7
+ann_raster         mlp_lr=0.001,mlp_hidden=64    31.0
+ann_raster         mlp_lr=0.003,mlp_hidden=32    25.1
+ann_raster         mlp_lr=0.003,mlp_hidden=64    24.6
+ann_raster         mlp_lr=0.01,mlp_hidden=32     18.5
+ann_raster         mlp_lr=0.01,mlp_hidden=64     18.5
+stab_all           readout_lr=0.01,decay=1000,anneal=1000  25.8
+stab_all           readout_lr=0.01,decay=5000,anneal=5000  30.5
+stab_all           readout_lr=0.01,decay=20000,anneal=20000  31.5
+stab_all           readout_lr=0.03,decay=1000,anneal=1000  27.9
+stab_all           readout_lr=0.03,decay=5000,anneal=5000  29.4
+stab_all           readout_lr=0.03,decay=20000,anneal=20000  31.7
+eprop_symmetric    eprop_lr=0,readout_lr=0.01,decay=1000  31.0
+eprop_symmetric    eprop_lr=0,readout_lr=0.01,decay=5000  30.7
+eprop_symmetric    eprop_lr=0,readout_lr=0.01,decay=20000  31.5
+eprop_symmetric    eprop_lr=0,readout_lr=0.03,decay=1000  34.2
+eprop_symmetric    eprop_lr=0,readout_lr=0.03,decay=5000  33.2
+eprop_symmetric    eprop_lr=0,readout_lr=0.03,decay=20000  31.0
+
+Mejores configuraciones:
+  ann_counts:mlp_lr=0.003,mlp_hidden=32  (36.8 %)
+  ann_raster:mlp_lr=0.001,mlp_hidden=32  (33.7 %)
+  stab_all:readout_lr=0.03,decay=20000,anneal=20000  (31.7 %)
+  eprop_symmetric:eprop_lr=0,readout_lr=0.03,decay=1000  (34.2 %)

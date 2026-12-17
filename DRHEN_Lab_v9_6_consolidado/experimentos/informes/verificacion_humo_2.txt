@@ -1,0 +1,5 @@
+OK   memdim
+OK   route1
+OK   route2
+OK   route2it1
+FIN

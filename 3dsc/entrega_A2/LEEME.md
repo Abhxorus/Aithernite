@@ -1,0 +1,1 @@
+Experimento A2. Ejecutar: ./der2 --seed 101 --models <dir con s101/alloc.bin> --z0 datos/Z0_s101.bin --out salida. Compilar: g++ -O2 -std=c++20 -I<lab>/include drhen_derive2.cpp. Los .delta se regeneran.

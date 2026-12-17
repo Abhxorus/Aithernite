@@ -1,0 +1,2 @@
+readout_binned:readout_lr=0.01,bins=4
+readout_binned_delays:readout_lr=0.01,bins=4

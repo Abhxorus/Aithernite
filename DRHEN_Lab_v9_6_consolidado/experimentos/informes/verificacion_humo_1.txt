@@ -1,0 +1,17 @@
+OK   diag
+OK   freeze_v1
+OK   freeze_v2
+OK   derive
+OK   derive2
+OK   derive3
+FALLO(2) memdim
+faltan archivos
+FALLO(2) route1
+faltan params.bin/alloc.bin en models
+FALLO(2) route2
+faltan params.bin/alloc.bin en models
+FALLO(2) route2it1
+faltan params.bin/alloc.bin en models
+OK   minsize
+OK   portab
+FIN

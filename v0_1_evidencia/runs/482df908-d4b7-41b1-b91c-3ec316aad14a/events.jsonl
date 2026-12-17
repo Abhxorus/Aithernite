@@ -1,0 +1,37 @@
+{"type": "session_start", "session_id": "482df908-d4b7-41b1-b91c-3ec316aad14a", "config": {"environment": "vizdoom", "scenario": "basic", "seed": 12345, "max_episodes": 30, "max_steps": 100, "action_repeat": 4, "record_images": false, "mode": "training", "metadata": {"realtime": false, "ticrate": 35}}, "brain_id": "ppo-cnn-visual-baseline", "action_names": [["NOOP"], ["MOVE_LEFT"], ["MOVE_RIGHT"], ["ATTACK"], ["MOVE_LEFT", "ATTACK"], ["MOVE_RIGHT", "ATTACK"]]}
+{"type": "episode_end", "episode": 0, "steps": 12, "reward": 45.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 1, "steps": 74, "reward": -279.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 2, "steps": 75, "reward": -385.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 3, "steps": 19, "reward": 8.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 4, "steps": 75, "reward": -385.0, "privileged_state": {}}
+{"type": "learning_update", "step": 256, "metrics": {"updates": 32.0, "loss": 2248.711582183838, "rollout_steps": 256.0, "mean_reward": -3.90625}}
+{"type": "episode_end", "episode": 5, "steps": 75, "reward": -380.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 6, "steps": 64, "reward": -224.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 7, "steps": 16, "reward": 22.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 8, "steps": 37, "reward": -86.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 9, "steps": 2, "reward": 95.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 10, "steps": 8, "reward": 67.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 11, "steps": 3, "reward": 91.0, "privileged_state": {}}
+{"type": "learning_update", "step": 512, "metrics": {"updates": 32.0, "loss": 1805.4525566101074, "rollout_steps": 256.0, "mean_reward": -2.65234375}}
+{"type": "episode_end", "episode": 12, "steps": 75, "reward": -385.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 13, "steps": 19, "reward": 5.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 14, "steps": 75, "reward": -395.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 15, "steps": 10, "reward": 52.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 16, "steps": 75, "reward": -390.0, "privileged_state": {}}
+{"type": "learning_update", "step": 768, "metrics": {"updates": 32.0, "loss": 1326.1146430969238, "rollout_steps": 256.0, "mean_reward": -4.41796875}}
+{"type": "episode_end", "episode": 17, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 18, "steps": 2, "reward": 95.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 19, "steps": 17, "reward": 15.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 20, "steps": 46, "reward": -141.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 21, "steps": 28, "reward": -43.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 22, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "learning_update", "step": 1024, "metrics": {"updates": 32.0, "loss": 2110.7212886810303, "rollout_steps": 256.0, "mean_reward": -3.6953125}}
+{"type": "episode_end", "episode": 23, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 24, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 25, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 26, "steps": 75, "reward": -405.0, "privileged_state": {}}
+{"type": "learning_update", "step": 1280, "metrics": {"updates": 32.0, "loss": 1115.167384147644, "rollout_steps": 256.0, "mean_reward": -5.3671875}}
+{"type": "episode_end", "episode": 27, "steps": 75, "reward": -395.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 28, "steps": 10, "reward": 52.0, "privileged_state": {}}
+{"type": "episode_end", "episode": 29, "steps": 75, "reward": -400.0, "privileged_state": {}}
+{"type": "final_learning_update", "metrics": {"updates": 20.0, "loss": 2315.7597778320314, "rollout_steps": 137.0, "mean_reward": -4.496350288391113}}

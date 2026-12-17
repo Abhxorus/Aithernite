@@ -1,0 +1,7 @@
+estrategia ewc semilla 103 capas 6 d 32 cabezas 1 parámetros 37632 pasos/fase 3000
+fase 1 (copy-48) entrenada en 86 s: 1.000 0.098 0.084 0.324 0.120
+fase 2 (copy-128) entrenada en 261 s: 0.292 1.000 0.147 0.160 0.141
+fase 3 (copia-inversa) entrenada en 84 s: 0.087 0.254 1.000 0.098 0.113
+fase 4 (asociacion) entrenada en 93 s: 0.562 0.103 0.074 0.594 0.246
+fase 5 (recuperacion) entrenada en 81 s: 0.086 0.121 0.109 0.098 0.998
+RESUMEN precisión final media 0.282 olvido medio 0.795 congelado verificado: n/a

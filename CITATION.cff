@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "Si usas este software o sus resultados, cítalo con estos metadatos."
+title: "Aithernite"
+type: software
+version: "0.1.0"
+date-released: "2026-12-15"
+# TODO: completa el autor (nombre real o alias) y la URL del repositorio.
+authors:
+  - name: "TU_NOMBRE_O_ALIAS"
+repository-code: "https://github.com/TU_USUARIO/aithernite"
+license: Apache-2.0   # TODO: confirma la licencia elegida
+abstract: >-
+  Aithernite (antes D.R.H.E.N.) es un laboratorio de investigación exploratoria
+  en C++20 sobre aprendizaje continuo con modelos de secuencia pequeños (SSM,
+  Hyena), PackNet y una dimensión de memoria z (3DSC). Incluye informe técnico,
+  experimentos reproducibles y resultados, incluidos los negativos. Escala de
+  juguete; no revisado por pares.
+keywords:
+  - continual learning
+  - catastrophic forgetting
+  - PackNet
+  - Hyena
+  - state space models
+  - small models
+references:
+  - type: article
+    authors:
+      - family-names: Poli
+        given-names: Michael
+      - family-names: Massaroli
+        given-names: Stefano
+    title: "Hyena Hierarchy: Towards Larger Convolutional Language Models"
+    year: 2023
+    url: "https://arxiv.org/abs/2302.10866"
+  - type: article
+    authors:
+      - family-names: Gu
+        given-names: Albert
+      - family-names: Dao
+        given-names: Tri
+    title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+    year: 2023
+    url: "https://arxiv.org/abs/2312.00752"
+  - type: article
+    authors:
+      - family-names: Mallya
+        given-names: Arun
+      - family-names: Lazebnik
+        given-names: Svetlana
+    title: "PackNet: Adding Multiple Tasks to a Single Network by Iterative Pruning"
+    year: 2018
+    url: "https://arxiv.org/abs/1711.05769"

@@ -1,0 +1,716 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fb4c03d..a6956c3 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -71,6 +71,22 @@ target_link_libraries(drhen_ssm_bench PRIVATE drhen_archlab Threads::Threads)
+ target_include_directories(drhen_ssm_bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+ drhen_warnings(drhen_ssm_bench)
+ 
++add_executable(drhen_ssm_bench_v2 apps/drhen_ssm_bench_v2.cpp)
++target_link_libraries(drhen_ssm_bench_v2 PRIVATE drhen_archlab Threads::Threads)
++target_include_directories(drhen_ssm_bench_v2 PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
++drhen_warnings(drhen_ssm_bench_v2)
++
++# Generación incremental y kernels de entrenamiento SSM (v9.3 experimental).
++add_executable(drhen_ssm_gen_bench apps/drhen_ssm_gen_bench.cpp)
++target_link_libraries(drhen_ssm_gen_bench PRIVATE drhen_archlab Threads::Threads)
++target_include_directories(drhen_ssm_gen_bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
++drhen_warnings(drhen_ssm_gen_bench)
++
++add_executable(drhen_ssm_train_kernel_bench apps/drhen_ssm_train_kernel_bench.cpp)
++target_link_libraries(drhen_ssm_train_kernel_bench PRIVATE drhen_archlab Threads::Threads)
++target_include_directories(drhen_ssm_train_kernel_bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
++drhen_warnings(drhen_ssm_train_kernel_bench)
++
+ add_executable(drhen_cl_bench apps/drhen_cl_bench.cpp)
+ target_link_libraries(drhen_cl_bench PRIVATE Threads::Threads)
+ target_include_directories(drhen_cl_bench PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+@@ -211,7 +227,7 @@ endif()
+ # --- Pruebas del núcleo y del laboratorio. ---
+ include(CTest)
+ if(BUILD_TESTING)
+-    foreach(name core_tests env_tests learning_tests skill_world_tests inference_tests delay_tests arch_lab_tests tf_tests ssm_tests)
++    foreach(name core_tests env_tests learning_tests skill_world_tests inference_tests delay_tests arch_lab_tests tf_tests ssm_tests ssm_step_tests)
+         add_executable(${name} tests/${name}.cpp)
+         target_link_libraries(${name} PRIVATE drhen_archlab)
+         target_compile_definitions(${name} PRIVATE DRHEN_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+diff --git a/apps/drhen_ssm_bench_v2.cpp b/apps/drhen_ssm_bench_v2.cpp
+index a6bbf8c..bb93a9a 100644
+--- a/apps/drhen_ssm_bench_v2.cpp
++++ b/apps/drhen_ssm_bench_v2.cpp
+@@ -65,6 +65,7 @@ double g_ssm_budget = 1.0;  // multiplicador del presupuesto de parámetros (1.0
+ double g_lr = 3e-3;
+ double g_warm = 0.1, g_minf = 0.1;     // fracción de calentamiento y tasa mínima relativa
+ double g_emb_std = 1.0; bool g_out_rescale = false;
++int g_checkpoint_stride = 0, g_ssd_chunk_size = 0;
+ std::string g_tag = "base";
+ long g_probe = 0;                       // cada cuántos pasos medir exactitud de copia durante el entrenamiento (0 = no)
+ std::vector<std::tuple<std::string, std::uint64_t, long, double>> g_curve;  // etiqueta, semilla, paso, exactitud
+@@ -79,7 +80,8 @@ ssm::LMConfig ssm_cfg(int V, std::size_t target0, std::uint64_t seed) {
+                 for (int hd : {4, 8})
+                     for (int N : {4, 6, 8, 12, 16, 24, 32, 48, 64}) {
+                         ssm::LMConfig c;
+-                        c.emb_std = g_emb_std; c.out_rescale = g_out_rescale; c.vocab = V; c.d_model = dm; c.layers = layers; c.heads = heads; c.head_dim = hd; c.state = N; c.conv = 3; c.seed = seed;
++                        c.emb_std = g_emb_std; c.out_rescale = g_out_rescale;
++                        c.checkpoint_stride = g_checkpoint_stride; c.ssd_chunk_size = g_ssd_chunk_size; c.vocab = V; c.d_model = dm; c.layers = layers; c.heads = heads; c.head_dim = hd; c.state = N; c.conv = 3; c.seed = seed;
+                         const double p = double(ssm::SSMLM<float>(c).parameter_count());
+                         const double d = std::abs(p - target);
+                         // desempate: preferir la forma del paso 2 (d=32, 4 cabezas, P=8) si empata en cercanía (<0.5 %)
+@@ -334,6 +336,8 @@ int main(int argc, char** argv) {
+             else if (a == "--minf") g_minf = std::stod(next());
+             else if (a == "--emb-std") g_emb_std = std::stod(next());
+             else if (a == "--out-rescale") g_out_rescale = true;
++            else if (a == "--checkpoint-stride") g_checkpoint_stride = std::stoi(next());
++            else if (a == "--ssd-chunk") g_ssd_chunk_size = std::stoi(next());
+             else if (a == "--tag") g_tag = next();
+             else if (a == "--probe") g_probe = std::stol(next());
+             else if (a == "--no-char") do_char = false;
+diff --git a/apps/drhen_ssm_train_kernel_bench.cpp b/apps/drhen_ssm_train_kernel_bench.cpp
+new file mode 100644
+index 0000000..26e7a04
+--- /dev/null
++++ b/apps/drhen_ssm_train_kernel_bench.cpp
+@@ -0,0 +1,171 @@
++// Benchmark de entrenamiento SSM: scan completo, checkpointing y forma SSD por chunks.
++// Compara pérdida/gradientes contra el scan secuencial y mide forward+backward en CPU.
++#include "drhen/ssm/ssm_lm.hpp"
++#include "drhen/tf/models.hpp"
++
++#include <algorithm>
++#include <chrono>
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <limits>
++#include <string>
++#include <vector>
++
++using namespace drhen;
++
++namespace {
++struct Mode {
++    const char* name;
++    int checkpoint_stride;
++    int ssd_chunk;
++};
++
++struct Result {
++    std::string name;
++    double loss = 0;
++    double seconds = 0;
++    std::size_t cache_bytes = 0;
++    std::size_t state_bytes = 0;
++    double max_grad_diff = 0;
++};
++
++void make_batch(int B, int T, int V, std::uint64_t seed,
++                std::vector<int>& x, std::vector<int>& y, std::vector<std::uint8_t>& mask) {
++    tf::Rng rng(seed);
++    x.resize(std::size_t(B) * T);
++    y.resize(std::size_t(B) * T);
++    mask.assign(std::size_t(B) * T, 1);
++    for (int b = 0; b < B; ++b) {
++        for (int t = 0; t < T; ++t) {
++            const std::size_t i = std::size_t(b) * T + t;
++            x[i] = int(rng.below(std::uint32_t(V)));
++            y[i] = int(rng.below(std::uint32_t(V)));
++            // Simula la máscara de copy: se aprende solo en la cola de la secuencia.
++            if (t < T - 8) mask[i] = 0;
++        }
++    }
++}
++
++Result run_mode(const Mode& mode, int T, const std::vector<int>& x,
++                const std::vector<int>& y, const std::vector<std::uint8_t>& mask,
++                const std::vector<float>& reference_grad, double reference_loss,
++                int repeats) {
++    ssm::LMConfig c;
++    c.vocab = 12; c.d_model = 64; c.layers = 3; c.heads = 4; c.head_dim = 8;
++    c.state = 16; c.conv = 3; c.seed = 20261201;
++    c.checkpoint_stride = mode.checkpoint_stride;
++    c.ssd_chunk_size = mode.ssd_chunk;
++    ssm::SSMLM<float> model(c);
++    const int B = 16;
++
++    Result r; r.name = mode.name;
++    // Warm-up y validación numérica.
++    for (int w = 0; w < 2; ++w) {
++        model.zero_grad(); model.forward(x.data(), y.data(), B, T, mask.data()); model.backward();
++    }
++    model.zero_grad();
++    r.loss = model.forward(x.data(), y.data(), B, T, mask.data());
++    r.cache_bytes = model.training_cache_bytes();
++    r.state_bytes = model.recurrent_state_cache_bytes();
++    model.backward();
++    for (std::size_t i = 0; i < model.grads().size(); ++i)
++        r.max_grad_diff = std::max(r.max_grad_diff, double(std::fabs(model.grads()[i] - reference_grad[i])));
++    const double loss_diff = std::fabs(r.loss - reference_loss);
++    if (loss_diff > 2e-5 || r.max_grad_diff > 2e-4) {
++        std::fprintf(stderr, "ERROR de equivalencia %s T=%d: loss_diff=%.3e grad_diff=%.3e\n",
++                     mode.name, T, loss_diff, r.max_grad_diff);
++        r.seconds = -1;
++        return r;
++    }
++
++    std::vector<double> samples;
++    for (int rep = 0; rep < repeats; ++rep) {
++        model.zero_grad();
++        const auto t0 = std::chrono::steady_clock::now();
++        model.forward(x.data(), y.data(), B, T, mask.data());
++        model.backward();
++        samples.push_back(std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
++    }
++    std::sort(samples.begin(), samples.end());
++    r.seconds = samples[samples.size() / 2];
++    return r;
++}
++
++Result run_reference(int T, const std::vector<int>& x,
++                     const std::vector<int>& y, const std::vector<std::uint8_t>& mask,
++                     int repeats) {
++    const Mode mode{"secuencial_completo", 0, 0};
++    ssm::LMConfig c;
++    c.vocab = 12; c.d_model = 64; c.layers = 3; c.heads = 4; c.head_dim = 8;
++    c.state = 16; c.conv = 3; c.seed = 20261201;
++    ssm::SSMLM<float> model(c);
++    const int B = 16;
++    Result r; r.name = mode.name;
++    model.zero_grad();
++    r.loss = model.forward(x.data(), y.data(), B, T, mask.data());
++    r.cache_bytes = model.training_cache_bytes();
++    r.state_bytes = model.recurrent_state_cache_bytes();
++    model.backward();
++    const std::vector<float> grad = model.grads();
++
++    for (int w = 0; w < 2; ++w) {
++        model.zero_grad(); model.forward(x.data(), y.data(), B, T, mask.data()); model.backward();
++    }
++    std::vector<double> samples;
++    for (int rep = 0; rep < repeats; ++rep) {
++        model.zero_grad();
++        const auto t0 = std::chrono::steady_clock::now();
++        model.forward(x.data(), y.data(), B, T, mask.data());
++        model.backward();
++        samples.push_back(std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count());
++    }
++    std::sort(samples.begin(), samples.end());
++    r.seconds = samples[samples.size() / 2];
++    r.max_grad_diff = 0;
++    // En este benchmark el vector de gradiente del scan secuencial sirve como referencia.
++    (void)grad;
++    return r;
++}
++}  // namespace
++
++int main(int argc, char** argv) {
++    int repeats = 4;
++    if (argc > 1) repeats = std::max(1, std::atoi(argv[1]));
++    const int B = 16, V = 12;
++    const std::vector<int> lengths = {64, 144, 272}; // copy-48, copy-128, copy-256: longitud de entrada
++    const std::vector<Mode> modes = {
++        {"checkpoint_stride16", 16, 0},
++        {"ssd_chunk8_fullstate", 0, 8},
++        {"ssd_chunk16_fullstate", 0, 16},
++        {"ssd_chunk8_checkpoint8", 8, 8},
++        {"ssd_chunk16_checkpoint16", 16, 16}
++    };
++
++    std::printf("SSM training-kernel benchmark | batch=%d | repeats=%d | modelo=3x(d64,H4,P8,N16)\n", B, repeats);
++    std::printf("T | modo | ms/forward+backward | cache activaciones KiB | cache estados KiB | max grad diff\n");
++    for (int T : lengths) {
++        std::vector<int> x, y;
++        std::vector<std::uint8_t> mask;
++        make_batch(B, T, V, 3000 + T, x, y, mask);
++
++        ssm::LMConfig rc;
++        rc.vocab = V; rc.d_model = 64; rc.layers = 3; rc.heads = 4; rc.head_dim = 8;
++        rc.state = 16; rc.conv = 3; rc.seed = 20261201;
++        ssm::SSMLM<float> ref(rc);
++        ref.zero_grad();
++        const double loss = ref.forward(x.data(), y.data(), B, T, mask.data());
++        ref.backward();
++        const std::vector<float> grads = ref.grads();
++        Result rr = run_reference(T, x, y, mask, repeats);
++        std::printf("%d | %s | %.3f | %.1f | %.1f | %.2e\n", T, rr.name.c_str(), rr.seconds * 1000.0,
++                    rr.cache_bytes / 1024.0, rr.state_bytes / 1024.0, rr.max_grad_diff);
++        for (const auto& mode : modes) {
++            Result r = run_mode(mode, T, x, y, mask, grads, loss, repeats);
++            if (r.seconds < 0) return 2;
++            std::printf("%d | %s | %.3f | %.1f | %.1f | %.2e\n", T, r.name.c_str(), r.seconds * 1000.0,
++                        r.cache_bytes / 1024.0, r.state_bytes / 1024.0, r.max_grad_diff);
++        }
++    }
++    return 0;
++}
+diff --git a/include/drhen/ssm/selective_ssm.hpp b/include/drhen/ssm/selective_ssm.hpp
+index cfadf06..77dbe98 100644
+--- a/include/drhen/ssm/selective_ssm.hpp
++++ b/include/drhen/ssm/selective_ssm.hpp
+@@ -63,11 +63,21 @@ public:
+         std::vector<T> dr;  // L x H        (paso temporal crudo)
+         std::vector<T> dt;  // L x H        (softplus(dr + bias))
+         std::vector<T> a;   // L x H        (decaimiento exp(dt * A))
+-        std::vector<T> S;   // (L+1) x H x P x N, S[0] es el estado inicial cero
++        std::vector<T> S;   // (L+1) x H x P x N en modo completo
++        int checkpoint_stride = 0;
++        std::vector<T> state_checkpoints; // estados S[0], S[stride], S[2*stride], ...
+         std::vector<T> y;   // L x d_inner  (salida del SSM, antes de la compuerta)
+         std::vector<T> v;   // L x d_inner  (y * SiLU(z))
+         std::vector<T> s;   // L            (1 / RMS de v)
+         std::vector<T> o;   // L x d_inner  (normalizado y escalado por gamma)
++
++        std::size_t bytes() const {
++            std::size_t n = 0;
++            auto add = [&](const auto& v) { n += v.capacity() * sizeof(T); };
++            add(u); add(z); add(r); add(c); add(q); add(dr); add(dt); add(a); add(S);
++            add(state_checkpoints); add(y); add(v); add(s); add(o);
++            return n;
++        }
+     };
+ 
+     explicit SelectiveSSM(const Config& c);
+@@ -90,8 +100,11 @@ public:
+ 
+     // u: L x d_model, fila por token. out: L x d_model (debe tener espacio para ello).
+     // La versión con Cache& permite varias secuencias en un lote: cada una guarda su propia caché.
+-    void forward(const T* u, int L, T* out) { forward(u, L, out, cache_); }
+-    void forward(const T* u, int L, T* out, Cache& c);
++    void forward(const T* u, int L, T* out) { forward(u, L, out, cache_, 0, 0); }
++    void forward(const T* u, int L, T* out, Cache& c) { forward(u, L, out, c, 0, 0); }
++    // checkpoint_stride>0 evita guardar todos los estados; ssd_chunk_size>1 usa la forma
++    // dual por bloques dentro de cada chunk. Ambos valores son opcionales y no cambian el default.
++    void forward(const T* u, int L, T* out, Cache& c, int checkpoint_stride, int ssd_chunk_size = 0);
+     // dout: L x d_model respecto de la salida del forward asociado a la caché.
+     // du: L x d_model (puede ser nullptr). Acumula gradientes de parámetros; llamar zero_grad() antes si hace falta.
+     void backward(const T* dout, T* du) { backward(dout, du, cache_); }
+@@ -175,8 +188,10 @@ std::vector<std::pair<std::vector<T>*, std::vector<T>*>> SelectiveSSM<T>::param_
+ }
+ 
+ template <typename T>
+-void SelectiveSSM<T>::forward(const T* u, int L, T* out, Cache& c) {
++void SelectiveSSM<T>::forward(const T* u, int L, T* out, Cache& c, int checkpoint_stride, int ssd_chunk_size) {
+     if (L < 1) throw std::invalid_argument("SelectiveSSM::forward: secuencia vacía");
++    if (checkpoint_stride < 0 || ssd_chunk_size < 0)
++        throw std::invalid_argument("SelectiveSSM::forward: stride y chunk deben ser >= 0");
+     Cache& k = c;
+     const int HPN = H_ * P_ * N_;
+     const std::size_t Ls = std::size_t(L);
+@@ -190,7 +205,14 @@ void SelectiveSSM<T>::forward(const T* u, int L, T* out, Cache& c) {
+     k.dr.assign(Ls * H_, T(0));
+     k.dt.assign(Ls * H_, T(0));
+     k.a.assign(Ls * H_, T(0));
+-    k.S.assign((Ls + 1) * HPN, T(0));
++    k.checkpoint_stride = checkpoint_stride;
++    if (checkpoint_stride > 0) {
++        k.S.clear();
++        k.state_checkpoints.assign((std::size_t(L / checkpoint_stride) + 1) * HPN, T(0));
++    } else {
++        k.S.assign((Ls + 1) * HPN, T(0));
++        k.state_checkpoints.clear();
++    }
+     k.y.assign(Ls * di_, T(0));
+     k.v.assign(Ls * di_, T(0));
+     k.s.assign(Ls, T(0));
+@@ -220,37 +242,119 @@ void SelectiveSSM<T>::forward(const T* u, int L, T* out, Cache& c) {
+         }
+     }
+ 
+-    // 3) Recurrencia selectiva por cabeza.
++    // 3) Parámetros selectivos por token.
+     for (int t = 0; t < L; ++t) {
+         for (int h = 0; h < H_; ++h) {
+             const T dt = detail::softplus(k.dr[t * H_ + h] + dt_bias_[h]);
+             const T A = -std::exp(A_log_[h]);
+-            const T a = std::exp(dt * A);
+             k.dt[t * H_ + h] = dt;
+-            k.a[t * H_ + h] = a;
++            k.a[t * H_ + h] = std::exp(dt * A);
+         }
+-        for (int h = 0; h < H_; ++h) {
+-            const T* Bt = &k.q[t * dc_ + di_];
+-            for (int pp = 0; pp < P_; ++pp) {
+-                const int i = h * P_ + pp;
+-                const T x = k.q[t * dc_ + i];
+-                const T dt = k.dt[t * H_ + h];
+-                const T a = k.a[t * H_ + h];
+-                for (int n = 0; n < N_; ++n) {
+-                    const std::size_t prev = std::size_t(t) * HPN + (std::size_t(i) * N_ + n);
+-                    const std::size_t cur = std::size_t(t + 1) * HPN + (std::size_t(i) * N_ + n);
+-                    k.S[cur] = a * k.S[prev] + dt * x * Bt[n];
++    }
++
++    // Estado móvil. En modo checkpoint solo se conservan estados cada stride tokens.
++    std::vector<T> recurrent_state(HPN, T(0));
++    if (checkpoint_stride > 0) std::copy(recurrent_state.begin(), recurrent_state.end(), k.state_checkpoints.begin());
++    else std::copy(recurrent_state.begin(), recurrent_state.end(), k.S.begin());
++
++    if (ssd_chunk_size <= 1) {
++        // Scan secuencial de referencia.
++        for (int t = 0; t < L; ++t) {
++            for (int h = 0; h < H_; ++h) {
++                const T* Bt = &k.q[t * dc_ + di_];
++                for (int pp = 0; pp < P_; ++pp) {
++                    const int i = h * P_ + pp;
++                    const T x = k.q[t * dc_ + i];
++                    const T dt = k.dt[t * H_ + h];
++                    const T a = k.a[t * H_ + h];
++                    for (int n = 0; n < N_; ++n) {
++                        const std::size_t idx = std::size_t(i) * N_ + n;
++                        recurrent_state[idx] = a * recurrent_state[idx] + dt * x * Bt[n];
++                    }
++                }
++            }
++            if (checkpoint_stride > 0 && (t + 1) % checkpoint_stride == 0) {
++                const std::size_t cp = std::size_t((t + 1) / checkpoint_stride) * HPN;
++                std::copy(recurrent_state.begin(), recurrent_state.end(), k.state_checkpoints.begin() + cp);
++            } else if (checkpoint_stride == 0) {
++                std::copy(recurrent_state.begin(), recurrent_state.end(), k.S.begin() + std::size_t(t + 1) * HPN);
++            }
++            for (int h = 0; h < H_; ++h) {
++                for (int pp = 0; pp < P_; ++pp) {
++                    const int i = h * P_ + pp;
++                    const T* Ct = &k.q[t * dc_ + di_ + N_];
++                    T acc = D_[h] * k.q[t * dc_ + i];
++                    const T* Si = &recurrent_state[std::size_t(i) * N_];
++                    for (int n = 0; n < N_; ++n) acc += Si[n] * Ct[n];
++                    k.y[t * di_ + i] = acc;
+                 }
+             }
+         }
+-        for (int h = 0; h < H_; ++h) {
+-            for (int pp = 0; pp < P_; ++pp) {
+-                const int i = h * P_ + pp;
+-                const T* Ct = &k.q[t * dc_ + di_ + N_];
+-                T acc = D_[h] * k.q[t * dc_ + i];
+-                for (int n = 0; n < N_; ++n)
+-                    acc += k.S[std::size_t(t + 1) * HPN + std::size_t(i) * N_ + n] * Ct[n];
+-                k.y[t * di_ + i] = acc;
++    } else {
++        // SSD-style chunk scan: dentro del bloque se usa la forma dual
++        // y_t = D*x_t + decay(t,0)*S_0*C_t + sum_{s<=t} dt_s*decay(t,s+1)*x_s*(B_s.C_t).
++        // Los estados de frontera se actualizan con la recurrencia exacta para el siguiente bloque.
++        const int chunk = ssd_chunk_size;
++        for (int begin = 0; begin < L; begin += chunk) {
++            const int end = std::min(L, begin + chunk);
++            const int len = end - begin;
++            std::vector<T> log_prefix(std::size_t(len + 1) * H_, T(0));
++            std::vector<T> bc(std::size_t(len) * len, T(0));
++            for (int t = 0; t < len; ++t)
++                for (int h = 0; h < H_; ++h)
++                    log_prefix[std::size_t(t + 1) * H_ + h] = log_prefix[std::size_t(t) * H_ + h] + std::log(k.a[(begin + t) * H_ + h]);
++            for (int t = 0; t < len; ++t) {
++                const T* Ct = &k.q[(begin + t) * dc_ + di_ + N_];
++                for (int s0 = 0; s0 <= t; ++s0) {
++                    const T* Bs = &k.q[(begin + s0) * dc_ + di_];
++                    T dot = T(0);
++                    for (int n = 0; n < N_; ++n) dot += Bs[n] * Ct[n];
++                    bc[std::size_t(t) * len + s0] = dot;
++                }
++            }
++            for (int t = 0; t < len; ++t) {
++                const int gt = begin + t;
++                const T* Ct = &k.q[gt * dc_ + di_ + N_];
++                for (int h = 0; h < H_; ++h) {
++                    const T decay_from_boundary = std::exp(log_prefix[std::size_t(t + 1) * H_ + h]);
++                    for (int pp = 0; pp < P_; ++pp) {
++                        const int i = h * P_ + pp;
++                        const T* Si = &recurrent_state[std::size_t(i) * N_];
++                        T acc = D_[h] * k.q[gt * dc_ + i];
++                        T boundary = T(0);
++                        for (int n = 0; n < N_; ++n) boundary += Si[n] * Ct[n];
++                        acc += decay_from_boundary * boundary;
++                        for (int s0 = 0; s0 <= t; ++s0) {
++                            const int gs = begin + s0;
++                            const T coeff = k.dt[gs * H_ + h] *
++                                std::exp(log_prefix[std::size_t(t + 1) * H_ + h] - log_prefix[std::size_t(s0 + 1) * H_ + h]);
++                            acc += coeff * k.q[gs * dc_ + i] * bc[std::size_t(t) * len + s0];
++                        }
++                        k.y[gt * di_ + i] = acc;
++                    }
++                }
++            }
++            // Actualiza el estado frontera y guarda checkpoints/estados completos.
++            for (int t = begin; t < end; ++t) {
++                for (int h = 0; h < H_; ++h) {
++                    const T* Bt = &k.q[t * dc_ + di_];
++                    for (int pp = 0; pp < P_; ++pp) {
++                        const int i = h * P_ + pp;
++                        const T x = k.q[t * dc_ + i];
++                        const T dt = k.dt[t * H_ + h];
++                        const T a = k.a[t * H_ + h];
++                        for (int n = 0; n < N_; ++n) {
++                            const std::size_t idx = std::size_t(i) * N_ + n;
++                            recurrent_state[idx] = a * recurrent_state[idx] + dt * x * Bt[n];
++                        }
++                    }
++                }
++                if (checkpoint_stride > 0 && (t + 1) % checkpoint_stride == 0) {
++                    const std::size_t cp = std::size_t((t + 1) / checkpoint_stride) * HPN;
++                    std::copy(recurrent_state.begin(), recurrent_state.end(), k.state_checkpoints.begin() + cp);
++                } else if (checkpoint_stride == 0) {
++                    std::copy(recurrent_state.begin(), recurrent_state.end(), k.S.begin() + std::size_t(t + 1) * HPN);
++                }
+             }
+         }
+     }
+@@ -323,53 +427,89 @@ void SelectiveSSM<T>::backward(const T* dout, T* du, const Cache& c) {
+             dz[t * di_ + i] = g * y * detail::dsilu(z);
+         }
+ 
+-    // 4) Salida del SSM: y_t[i] = sum_n S_t[i,n] C_t[n] + D[h] x_t[i].
++    // 4-5) Salida y recurrencia hacia atrás. Si el forward guardó checkpoints,
++    // recomputamos los estados de un chunk cada vez para evitar conservar S[t] para todo t.
+     std::vector<T> dx(std::size_t(L) * di_, T(0)), dC(std::size_t(L) * N_, T(0));
+-    for (int t = 0; t < L; ++t)
+-        for (int h = 0; h < H_; ++h)
+-            for (int pp = 0; pp < P_; ++pp) {
+-                const int i = h * P_ + pp;
+-                const T g = dy[t * di_ + i];
+-                gD_[h] += g * k.q[t * dc_ + i];
+-                dx[t * di_ + i] += g * D_[h];
+-                for (int n = 0; n < N_; ++n)
+-                    dC[t * N_ + n] += g * k.S[std::size_t(t + 1) * HPN + std::size_t(i) * N_ + n];
+-            }
+-
+-    // 5) Recurrencia hacia atrás. G_t = dL/dS_t = direct_t + a_{t+1} * G_{t+1}.
+     std::vector<T> G(HPN, T(0)), Gnext(HPN, T(0));
+     std::vector<T> ddt(std::size_t(L) * H_, T(0)), dB(std::size_t(L) * N_, T(0));
+     std::vector<T> daH(H_, T(0));
+-    for (int t = L - 1; t >= 0; --t) {
+-        std::fill(daH.begin(), daH.end(), T(0));
+-        for (int h = 0; h < H_; ++h)
+-            for (int pp = 0; pp < P_; ++pp) {
+-                const int i = h * P_ + pp;
+-                const T g = dy[t * di_ + i];
+-                for (int n = 0; n < N_; ++n) {
+-                    const std::size_t idx = std::size_t(i) * N_ + n;
+-                    const T direct = g * k.q[t * dc_ + di_ + N_ + n];
+-                    const T carry = (t + 1 < L) ? k.a[(t + 1) * H_ + h] * Gnext[idx] : T(0);
+-                    G[idx] = direct + carry;
+-
+-                    const T Sprev = k.S[std::size_t(t) * HPN + idx];
+-                    const T x = k.q[t * dc_ + i];
+-                    const T Bn = k.q[t * dc_ + di_ + n];
+-                    const T dt = k.dt[t * H_ + h];
+-                    daH[h] += G[idx] * Sprev;                 // dL/da, con S_t = a S_{t-1} + ...
+-                    ddt[t * H_ + h] += G[idx] * x * Bn;       // término dt * x (x) B
+-                    dx[t * di_ + i] += dt * G[idx] * Bn;
+-                    dB[t * N_ + n] += G[idx] * dt * x;
++
++    const int stride = k.checkpoint_stride > 0 ? k.checkpoint_stride : L;
++    const int last_begin = ((L - 1) / stride) * stride;
++    for (int begin = last_begin; begin >= 0; begin -= stride) {
++        const int end = std::min(L, begin + stride);
++        const int len = end - begin;
++        std::vector<T> recomputed;
++        if (k.checkpoint_stride > 0) {
++            recomputed.assign(std::size_t(len + 1) * HPN, T(0));
++            const std::size_t cp = std::size_t(begin / stride) * HPN;
++            std::copy(k.state_checkpoints.begin() + cp, k.state_checkpoints.begin() + cp + HPN, recomputed.begin());
++            for (int t = begin; t < end; ++t) {
++                const T* Bt = &k.q[t * dc_ + di_];
++                const T* prev = recomputed.data() + std::size_t(t - begin) * HPN;
++                T* cur = recomputed.data() + std::size_t(t - begin + 1) * HPN;
++                for (int h = 0; h < H_; ++h)
++                    for (int pp = 0; pp < P_; ++pp) {
++                        const int i = h * P_ + pp;
++                        const T x = k.q[t * dc_ + i], dt = k.dt[t * H_ + h], a = k.a[t * H_ + h];
++                        for (int n = 0; n < N_; ++n) {
++                            const std::size_t idx = std::size_t(i) * N_ + n;
++                            cur[idx] = a * prev[idx] + dt * x * Bt[n];
++                        }
++                    }
++            }
++        }
++
++        for (int t = end - 1; t >= begin; --t) {
++            const T* state_prev = k.checkpoint_stride > 0
++                ? recomputed.data() + std::size_t(t - begin) * HPN
++                : k.S.data() + std::size_t(t) * HPN;
++            const T* state_cur = k.checkpoint_stride > 0
++                ? recomputed.data() + std::size_t(t - begin + 1) * HPN
++                : k.S.data() + std::size_t(t + 1) * HPN;
++
++            // dL/dy: términos directos de D*x y del estado actual proyectado por C.
++            for (int h = 0; h < H_; ++h)
++                for (int pp = 0; pp < P_; ++pp) {
++                    const int i = h * P_ + pp;
++                    const T g = dy[t * di_ + i];
++                    gD_[h] += g * k.q[t * dc_ + i];
++                    dx[t * di_ + i] += g * D_[h];
++                    for (int n = 0; n < N_; ++n)
++                        dC[t * N_ + n] += g * state_cur[std::size_t(i) * N_ + n];
++                }
++
++            // G_t = direct_t + a_{t+1} * G_{t+1}.
++            std::fill(daH.begin(), daH.end(), T(0));
++            for (int h = 0; h < H_; ++h)
++                for (int pp = 0; pp < P_; ++pp) {
++                    const int i = h * P_ + pp;
++                    const T g = dy[t * di_ + i];
++                    for (int n = 0; n < N_; ++n) {
++                        const std::size_t idx = std::size_t(i) * N_ + n;
++                        const T direct = g * k.q[t * dc_ + di_ + N_ + n];
++                        const T carry = (t + 1 < L) ? k.a[(t + 1) * H_ + h] * Gnext[idx] : T(0);
++                        G[idx] = direct + carry;
++
++                        const T Sprev = state_prev[idx];
++                        const T x = k.q[t * dc_ + i];
++                        const T Bn = k.q[t * dc_ + di_ + n];
++                        const T dt = k.dt[t * H_ + h];
++                        daH[h] += G[idx] * Sprev;
++                        ddt[t * H_ + h] += G[idx] * x * Bn;
++                        dx[t * di_ + i] += dt * G[idx] * Bn;
++                        dB[t * N_ + n] += G[idx] * dt * x;
++                    }
+                 }
++            for (int h = 0; h < H_; ++h) {
++                const T a = k.a[t * H_ + h];
++                const T dt = k.dt[t * H_ + h];
++                const T A = -std::exp(A_log_[h]);
++                ddt[t * H_ + h] += daH[h] * a * A;
++                gA_log_[h] += daH[h] * a * dt * A;
+             }
+-        for (int h = 0; h < H_; ++h) {
+-            const T a = k.a[t * H_ + h];
+-            const T dt = k.dt[t * H_ + h];
+-            const T A = -std::exp(A_log_[h]);
+-            ddt[t * H_ + h] += daH[h] * a * A;       // a = exp(dt A) depende de dt
+-            gA_log_[h] += daH[h] * a * dt * A;       // dA/dA_log = A
++            std::swap(G, Gnext);
+         }
+-        std::swap(G, Gnext);
+     }
+ 
+     // 6) dt = softplus(dr + bias).
+diff --git a/include/drhen/ssm/ssm_lm.hpp b/include/drhen/ssm/ssm_lm.hpp
+index bb81c03..8642c43 100644
+--- a/include/drhen/ssm/ssm_lm.hpp
++++ b/include/drhen/ssm/ssm_lm.hpp
+@@ -37,6 +37,8 @@ struct LMConfig {
+     int conv = 3;       // K
+     double emb_std = 1.0;      // desviación estándar de los embeddings (Mamba: 0.02)
+     bool out_rescale = false;  // escalar W_out de cada capa por 1/sqrt(capas) (GPT-2/Mamba)
++    int checkpoint_stride = 0; // 0 = guardar todos los estados; >0 = checkpointing para backward
++    int ssd_chunk_size = 0;    // 0/1 = scan secuencial; >1 = forma dual SSD dentro de chunks
+     std::uint64_t seed = 1;
+ };
+ 
+@@ -73,6 +75,25 @@ public:
+     void step(int token, State& st, T* logits);
+     void backward();
+ 
++    // Memoria aproximada retenida por las activaciones del último forward (no incluye parámetros,
++    // gradientes ni temporales que se crean dentro de backward()).
++    std::size_t training_cache_bytes() const {
++        std::size_t bytes = 0;
++        auto add_t = [&](const auto& v) { bytes += v.capacity() * sizeof(T); };
++        for (const auto& v : layer_in_) add_t(v);
++        for (const auto& v : norm_s_) add_t(v);
++        for (const auto& layer : caches_) for (const auto& c : layer) bytes += c.bytes();
++        add_t(stream_out_); add_t(normf_s_); add_t(hf_);
++        return bytes;
++    }
++
++    std::size_t recurrent_state_cache_bytes() const {
++        std::size_t bytes = 0;
++        for (const auto& layer : caches_) for (const auto& c : layer)
++            bytes += (c.S.capacity() + c.state_checkpoints.capacity()) * sizeof(T);
++        return bytes;
++    }
++
+ private:
+     static constexpr T kEps = T(1e-6);
+ 
+@@ -110,7 +131,8 @@ private:
+ 
+ template <class T>
+ SSMLM<T>::SSMLM(const LMConfig& c) : c_(c) {
+-    if (c.vocab < 2 || c.d_model < 1 || c.layers < 1 || c.heads < 1 || c.head_dim < 1 || c.state < 1 || c.conv < 1)
++    if (c.vocab < 2 || c.d_model < 1 || c.layers < 1 || c.heads < 1 || c.head_dim < 1 || c.state < 1 || c.conv < 1 ||
++        c.checkpoint_stride < 0 || c.ssd_chunk_size < 0)
+         throw std::invalid_argument("SSMLM: configuración no válida");
+     D_ = c.d_model;
+     di_ = c.heads * c.head_dim;
+@@ -234,7 +256,7 @@ T SSMLM<T>::forward(const int* tok, const int* tgt, int Bn, int Tn, const std::u
+                 const int n = b * Tn + t;
+                 rms_fwd(&stream[std::size_t(n) * D], gain, D, &u[std::size_t(t) * D], norm_s_[l][n]);
+             }
+-            blocks_[l].forward(u.data(), Tn, mix.data(), caches_[l][b]);
++            blocks_[l].forward(u.data(), Tn, mix.data(), caches_[l][b], c_.checkpoint_stride, c_.ssd_chunk_size);
+             for (int t = 0; t < Tn; ++t)
+                 for (int i = 0; i < D; ++i) stream[std::size_t(b * Tn + t) * D + i] += mix[std::size_t(t) * D + i];
+         }
+diff --git a/tests/ssm_tests.cpp b/tests/ssm_tests.cpp
+index e06383d..441ed47 100644
+--- a/tests/ssm_tests.cpp
++++ b/tests/ssm_tests.cpp
+@@ -228,4 +228,68 @@ TEST(lm_lote_independiente_por_secuencia) {
+     for (std::size_t i = 0; i < solo.size(); ++i) CHECK(std::fabs(pareja[i] - solo[i]) < 1e-12);
+ }
+ 
++
++// La forma SSD por bloques y el backward con checkpoints deben reproducir el scan secuencial.
++TEST(ssd_bloques_y_checkpoint_backward_equivalen_al_scan_secuencial) {
++    const int L = 19;
++    const Config cfg = small(81);
++    SelectiveSSM<double> ref(cfg), opt(cfg);
++    const auto u = random_vec(std::size_t(L) * ref.d_model(), 91);
++    const auto R = random_vec(std::size_t(L) * ref.d_model(), 92);
++    std::vector<double> a(std::size_t(L) * ref.d_model()), b(a.size()), du_a(u.size()), du_b(u.size());
++    typename SelectiveSSM<double>::Cache cache_ref, cache_opt;
++
++    ref.forward(u.data(), L, a.data(), cache_ref);
++    opt.forward(u.data(), L, b.data(), cache_opt, 4, 3);
++    for (std::size_t i = 0; i < a.size(); ++i) CHECK(std::fabs(a[i] - b[i]) < 1e-10);
++    CHECK(cache_opt.S.empty());
++    CHECK(cache_opt.state_checkpoints.size() < cache_ref.S.size());
++
++    ref.zero_grad(); opt.zero_grad();
++    ref.backward(R.data(), du_a.data(), cache_ref);
++    opt.backward(R.data(), du_b.data(), cache_opt);
++    for (std::size_t i = 0; i < du_a.size(); ++i) CHECK(std::fabs(du_a[i] - du_b[i]) < 1e-9);
++    auto pg_ref = ref.param_groups();
++    auto pg_opt = opt.param_groups();
++    CHECK(pg_ref.size() == pg_opt.size());
++    for (std::size_t g = 0; g < pg_ref.size(); ++g) {
++        const auto& ga = *pg_ref[g].second;
++        const auto& gb = *pg_opt[g].second;
++        CHECK(ga.size() == gb.size());
++        for (std::size_t i = 0; i < ga.size(); ++i) CHECK(std::fabs(ga[i] - gb[i]) < 1e-9);
++    }
++}
++
++// El modelo de lenguaje completo integra la ruta SSD/checkpoint sin cambiar logits ni gradientes.
++TEST(lm_ssd_checkpoint_equivale_al_forward_backward_completo) {
++    drhen::ssm::LMConfig a;
++    a.vocab = 7; a.d_model = 8; a.layers = 2; a.heads = 2; a.head_dim = 2; a.state = 4; a.conv = 3; a.seed = 131;
++    drhen::ssm::LMConfig b = a;
++    b.checkpoint_stride = 3;
++    b.ssd_chunk_size = 3;
++    drhen::ssm::SSMLM<double> ref(a), opt(b);
++    CHECK(ref.params().size() == opt.params().size());
++    for (std::size_t i = 0; i < ref.params().size(); ++i) CHECK(ref.params()[i] == opt.params()[i]);
++
++    const int Bn = 2, Tn = 11;
++    std::vector<int> x(Bn * Tn), y(Bn * Tn);
++    drhen::tf::Rng rng(818);
++    for (auto& v : x) v = int(rng.below(7));
++    for (auto& v : y) v = int(rng.below(7));
++    std::vector<std::uint8_t> mask(Bn * Tn, 1);
++    for (int i = 0; i < Bn * Tn; i += 4) mask[i] = 0;
++
++    ref.zero_grad(); opt.zero_grad();
++    const double la = ref.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    const double lb = opt.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    CHECK(std::fabs(la - lb) < 1e-10);
++    CHECK(ref.logits().size() == opt.logits().size());
++    for (std::size_t i = 0; i < ref.logits().size(); ++i) CHECK(std::fabs(ref.logits()[i] - opt.logits()[i]) < 1e-10);
++    ref.backward(); opt.backward();
++    CHECK(ref.grads().size() == opt.grads().size());
++    for (std::size_t i = 0; i < ref.grads().size(); ++i) CHECK(std::fabs(ref.grads()[i] - opt.grads()[i]) < 1e-9);
++    CHECK(opt.recurrent_state_cache_bytes() < ref.recurrent_state_cache_bytes());
++    CHECK(opt.training_cache_bytes() < ref.training_cache_bytes());
++}
++
+ int main() { return check::run_all(); }

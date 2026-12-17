@@ -1,0 +1,7 @@
+semilla,metodo,K_seleccionados,modificados,sin_cambio_entre_seleccionados,exclusivos_Z1_total,compartidos_con_Z0,Z0_T1,Z0_T2_cabeza0,Z1_T1,Z1_T2,seg_entrenamiento,recon_us,switch_us,bytes_Z0,bytes_Z1_exclusivos,bytes_copia_completa,solape_con_packnet_T2,i1_hash_Z0,i2_no_seleccionados_iguales,i3_Z0_T1_tras,i4_reconstruccion_bit_exacta,i5_disco_igual_resultados,i6_aislamiento
+102,cabeza,0,0,0,544,39264,1,0,1,0.26375,612.246,3.431,0.166,159232,4352,159232,-1,1,1,1,1,1,1
+102,grad,7320,7320,0,7864,31944,1,0,0.11875,1,634.836,5.75,2.966,159232,62912,159232,0.196448,1,1,1,1,1,1
+102,mag,7344,7344,0,7888,31920,1,0,0.7625,1,628.731,7.459,4.009,159232,63104,159232,0.0637255,1,1,1,1,1,1
+102,rand,7344,7344,0,7888,31920,1,0,0.66125,1,638.458,7.521,3.841,159232,63104,159232,0.219771,1,1,1,1,1,1
+102,anti,7320,7320,0,7864,31944,1,0,0.428125,1,630.827,7.798,3.733,159232,62912,159232,0.212705,1,1,1,1,1,1
+102,full,0,0,0,39520,288,1,0,0.305,1,622.289,14.58,12.003,159232,316160,159232,-1,1,1,1,1,1,1

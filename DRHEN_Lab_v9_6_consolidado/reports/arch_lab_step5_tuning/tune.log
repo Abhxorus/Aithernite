@@ -1,0 +1,12 @@
+eprop_sup_symmetric eprop_lr=0.0001,eprop_adam=1  88.0
+eprop_sup_symmetric eprop_lr=0.0003,eprop_adam=1  88.0
+eprop_sup_symmetric eprop_lr=0.001,eprop_adam=1   89.4
+eprop_sup_symmetric eprop_lr=0.003,eprop_adam=1   88.2
+eprop_sup_random   eprop_lr=0.0001,eprop_adam=1  90.5
+eprop_sup_random   eprop_lr=0.0003,eprop_adam=1  86.3
+eprop_sup_random   eprop_lr=0.001,eprop_adam=1   87.6
+eprop_sup_random   eprop_lr=0.003,eprop_adam=1   87.1
+
+Mejores configuraciones:
+  eprop_sup_symmetric:eprop_lr=0.001,eprop_adam=1  (89.4 %)
+  eprop_sup_random:eprop_lr=0.0001,eprop_adam=1  (90.5 %)

@@ -1,0 +1,78 @@
+Pasos por corrida: 2000, semillas: 3
+charlm  TinyGPT semilla 1  bits Misma 0.568  (27968 parámetros, 123 s)
+charlm  SSM semilla 1  bits Misma 0.566  (24592 parámetros, 148 s)
+charlm  GRU semilla 1  bits Misma 0.565  (27871 parámetros, 98 s)
+copy-4 TinyGPT semilla 1  exactitud por símbolo 1.000, por secuencia 1.000  (36 s)
+copy-4 SSM semilla 1  exactitud por símbolo 0.996, por secuencia 0.975  (45 s)
+copy-4 GRU semilla 1  exactitud por símbolo 0.823, por secuencia 0.535  (32 s)
+copy-16 TinyGPT semilla 1  exactitud por símbolo 1.000, por secuencia 1.000  (60 s)
+copy-16 SSM semilla 1  exactitud por símbolo 1.000, por secuencia 1.000  (76 s)
+copy-16 GRU semilla 1  exactitud por símbolo 0.629, por secuencia 0.250  (47 s)
+copy-48 TinyGPT semilla 1  exactitud por símbolo 1.000, por secuencia 1.000  (122 s)
+copy-48 SSM semilla 1  exactitud por símbolo 0.979, por secuencia 0.920  (150 s)
+copy-48 GRU semilla 1  exactitud por símbolo 0.222, por secuencia 0.000  (105 s)
+charlm  TinyGPT semilla 2  bits Misma 0.571  (27968 parámetros, 126 s)
+charlm  SSM semilla 2  bits Misma 0.567  (24592 parámetros, 155 s)
+charlm  GRU semilla 2  bits Misma 0.569  (27871 parámetros, 98 s)
+copy-4 TinyGPT semilla 2  exactitud por símbolo 1.000, por secuencia 1.000  (37 s)
+copy-4 SSM semilla 2  exactitud por símbolo 0.962, por secuencia 0.885  (46 s)
+copy-4 GRU semilla 2  exactitud por símbolo 0.776, por secuencia 0.425  (31 s)
+copy-16 TinyGPT semilla 2  exactitud por símbolo 1.000, por secuencia 1.000  (59 s)
+copy-16 SSM semilla 2  exactitud por símbolo 0.976, por secuencia 0.905  (73 s)
+copy-16 GRU semilla 2  exactitud por símbolo 0.585, por secuencia 0.165  (48 s)
+copy-48 TinyGPT semilla 2  exactitud por símbolo 1.000, por secuencia 1.000  (123 s)
+copy-48 SSM semilla 2  exactitud por símbolo 0.811, por secuencia 0.390  (146 s)
+copy-48 GRU semilla 2  exactitud por símbolo 0.208, por secuencia 0.000  (105 s)
+charlm  TinyGPT semilla 3  bits Misma 0.566  (27968 parámetros, 137 s)
+charlm  SSM semilla 3  bits Misma 0.562  (24592 parámetros, 152 s)
+charlm  GRU semilla 3  bits Misma 0.566  (27871 parámetros, 103 s)
+copy-4 TinyGPT semilla 3  exactitud por símbolo 1.000, por secuencia 1.000  (42 s)
+copy-4 SSM semilla 3  exactitud por símbolo 0.996, por secuencia 0.990  (47 s)
+copy-4 GRU semilla 3  exactitud por símbolo 0.748, por secuencia 0.390  (30 s)
+copy-16 TinyGPT semilla 3  exactitud por símbolo 1.000, por secuencia 1.000  (59 s)
+copy-16 SSM semilla 3  exactitud por símbolo 0.993, por secuencia 0.970  (75 s)
+copy-16 GRU semilla 3  exactitud por símbolo 0.615, por secuencia 0.200  (49 s)
+copy-48 TinyGPT semilla 3  exactitud por símbolo 1.000, por secuencia 1.000  (123 s)
+copy-48 SSM semilla 3  exactitud por símbolo 0.754, por secuencia 0.490  (145 s)
+copy-48 GRU semilla 3  exactitud por símbolo 0.306, por secuencia 0.005  (105 s)
+
+# Benchmark SSM frente a TinyGPT y GRU (paso 2, v9.1)
+
+Pasos por corrida: 2000. Semillas: 3. Tiempo total: 3199 s.
+
+Tasa de aprendizaje fija (3e-3) para todas las arquitecturas, sin afinar. Parámetros igualados a TinyGPT en cada tarea.
+
+| Tarea | Arquitectura | Parámetros | Métrica 1 | Métrica 2 |
+|---|---|---|---|---|
+| charlm | TinyGPT | 27968 | 0.568 ± 0.002 | 0.626 ± 0.013 |
+| charlm | SSM | 24592 | 0.565 ± 0.003 | 0.676 ± 0.020 |
+| charlm | GRU | 27871 | 0.567 ± 0.002 | 0.616 ± 0.001 |
+| copy-16 | TinyGPT | 27008 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| copy-16 | SSM | 23632 | 0.990 ± 0.012 | 0.958 ± 0.049 |
+| copy-16 | GRU | 26807 | 0.610 ± 0.023 | 0.205 ± 0.043 |
+| copy-4 | TinyGPT | 26624 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| copy-4 | SSM | 23632 | 0.984 ± 0.019 | 0.950 ± 0.057 |
+| copy-4 | GRU | 26807 | 0.782 ± 0.038 | 0.450 ± 0.076 |
+| copy-48 | TinyGPT | 28032 | 1.000 ± 0.000 | 1.000 ± 0.000 |
+| copy-48 | SSM | 23632 | 0.848 ± 0.117 | 0.600 ± 0.282 |
+| copy-48 | GRU | 27967 | 0.245 ± 0.053 | 0.002 ± 0.003 |
+
+Métrica 1: charlm = bits por carácter en Misma (menor es mejor); copy = exactitud por símbolo (mayor es mejor).
+Métrica 2: charlm = bits por carácter en Composicional (menor es mejor); copy = exactitud por secuencia completa (mayor es mejor).
+
+## Diferencias pareadas por semilla
+
+Diferencia = arquitectura - TinyGPT en la misma semilla. Con pocas semillas no hay intervalo de confianza fiable: se muestran los valores.
+
+| Tarea | Comparación | Métrica 1 (por semilla) | Métrica 2 (por semilla) |
+|---|---|---|---|
+| charlm | SSM - TinyGPT | -0.002, -0.004, -0.005 | 0.055, 0.057, 0.038 |
+| charlm | GRU - TinyGPT | -0.003, -0.001, -0.000 | -0.025, -0.003, -0.002 |
+| copy-16 | SSM - TinyGPT | 0.000, -0.024, -0.007 | 0.000, -0.095, -0.030 |
+| copy-16 | GRU - TinyGPT | -0.371, -0.415, -0.385 | -0.750, -0.835, -0.800 |
+| copy-4 | SSM - TinyGPT | -0.004, -0.038, -0.004 | -0.025, -0.115, -0.010 |
+| copy-4 | GRU - TinyGPT | -0.177, -0.224, -0.252 | -0.465, -0.575, -0.610 |
+| copy-48 | SSM - TinyGPT | -0.021, -0.189, -0.246 | -0.080, -0.610, -0.510 |
+| copy-48 | GRU - TinyGPT | -0.778, -0.792, -0.694 | -1.000, -1.000, -0.995 |
+
+Resultados en /home/claude/work/reports/ssm_bench/ (3199 s)

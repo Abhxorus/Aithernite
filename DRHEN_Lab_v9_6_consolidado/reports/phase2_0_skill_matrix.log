@@ -1,0 +1,781 @@
+D.R.H.E.N. Skill Lab | SNN 120E/30I | credit=routed | mapa=8x8 | semillas=10
+Secuencia: navigate avoid collect_return moving_hazard
+CSV: reports/phase2_0_skill_matrix.csv
+
+=== Semilla 1 ===
+  [random/baseline] navigate éxito=36.0% peligro=0.0% timeout=64.0% pasos=47.6
+  [random/baseline] avoid éxito=22.7% peligro=25.3% timeout=52.0% pasos=42.4
+  [random/baseline] collect_return éxito=4.7% peligro=36.7% timeout=58.7% pasos=46.0
+  [random/baseline] moving_hazard éxito=26.7% peligro=26.7% timeout=46.7% pasos=40.1
+  [snn/baseline] navigate éxito=26.0% peligro=0.0% timeout=74.0% pasos=48.9 | spikes E ocultas=9.0 Hz | sinapsis=4710
+  [snn/baseline] avoid éxito=12.7% peligro=22.0% timeout=65.3% pasos=45.1 | spikes E ocultas=12.6 Hz | sinapsis=4710
+  [snn/baseline] collect_return éxito=1.3% peligro=20.7% timeout=78.0% pasos=52.5 | spikes E ocultas=12.5 Hz | sinapsis=4710
+  [snn/baseline] moving_hazard éxito=14.0% peligro=26.7% timeout=59.3% pasos=41.7 | spikes E ocultas=12.6 Hz | sinapsis=4710
+  [snn/learning_curve] navigate éxito=96.0% peligro=0.0% timeout=4.0% pasos=15.1 | spikes E ocultas=4.3 Hz | sinapsis=4710
+    progreso 100/500 | éxito train-bloque=77.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.3 | spikes E ocultas=5.6 Hz | sinapsis=4710
+    progreso 200/500 | éxito train-bloque=96.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.0 | spikes E ocultas=5.5 Hz | sinapsis=4710
+    progreso 300/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.4 | spikes E ocultas=5.2 Hz | sinapsis=4710
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.0 | spikes E ocultas=5.1 Hz | sinapsis=4710
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=94.0% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.3 | spikes E ocultas=5.2 Hz | sinapsis=4710
+  [snn/retention] avoid éxito=93.3% peligro=6.0% timeout=0.7% pasos=10.1 | spikes E ocultas=9.5 Hz | sinapsis=4710
+  [snn/retention] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=19.3 | spikes E ocultas=9.3 Hz | sinapsis=4710
+  [snn/retention] moving_hazard éxito=92.7% peligro=7.3% timeout=0.0% pasos=9.9 | spikes E ocultas=9.7 Hz | sinapsis=4710
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.0 | spikes E ocultas=7.0 Hz | sinapsis=4710
+    progreso 100/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.9 | spikes E ocultas=7.1 Hz | sinapsis=4710
+    progreso 200/500 | éxito train-bloque=88.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=98.0% peligro=2.0% timeout=0.0% pasos=8.4 | spikes E ocultas=6.9 Hz | sinapsis=4710
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.1 | spikes E ocultas=6.8 Hz | sinapsis=4710
+    progreso 400/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] avoid éxito=98.0% peligro=2.0% timeout=0.0% pasos=8.0 | spikes E ocultas=6.6 Hz | sinapsis=4710
+    progreso 500/500 | éxito train-bloque=94.0% | colisiones=6.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=92.0% | colisiones=7.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.2 | spikes E ocultas=4.8 Hz | sinapsis=4710
+  [snn/retention] avoid éxito=96.0% peligro=4.0% timeout=0.0% pasos=7.2 | spikes E ocultas=6.6 Hz | sinapsis=4710
+  [snn/retention] collect_return éxito=87.3% peligro=12.7% timeout=0.0% pasos=13.1 | spikes E ocultas=6.8 Hz | sinapsis=4710
+  [snn/retention] moving_hazard éxito=91.3% peligro=8.7% timeout=0.0% pasos=6.2 | spikes E ocultas=6.9 Hz | sinapsis=4710
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=11.1 | spikes E ocultas=6.7 Hz | sinapsis=4710
+    progreso 100/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=10.8 | spikes E ocultas=6.6 Hz | sinapsis=4710
+    progreso 200/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=10.4 | spikes E ocultas=6.5 Hz | sinapsis=4710
+    progreso 300/500 | éxito train-bloque=83.0% | colisiones=17.0%
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=11.6 | spikes E ocultas=6.5 Hz | sinapsis=4710
+    progreso 400/500 | éxito train-bloque=85.0% | colisiones=15.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=12.0 | spikes E ocultas=6.6 Hz | sinapsis=4710
+    progreso 500/500 | éxito train-bloque=89.0% | colisiones=11.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.8% | colisiones=14.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.9 | spikes E ocultas=4.7 Hz | sinapsis=4710
+  [snn/retention] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.6 Hz | sinapsis=4710
+  [snn/retention] collect_return éxito=80.0% peligro=20.0% timeout=0.0% pasos=12.6 | spikes E ocultas=6.6 Hz | sinapsis=4710
+  [snn/retention] moving_hazard éxito=87.3% peligro=12.7% timeout=0.0% pasos=6.7 | spikes E ocultas=6.9 Hz | sinapsis=4710
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.3 Hz | sinapsis=4710
+    progreso 100/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.4 | spikes E ocultas=7.1 Hz | sinapsis=4710
+    progreso 200/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.9 Hz | sinapsis=4710
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=7.1 | spikes E ocultas=7.5 Hz | sinapsis=4710
+    progreso 400/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] moving_hazard éxito=86.0% peligro=14.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.3 Hz | sinapsis=4710
+    progreso 500/500 | éxito train-bloque=88.0% | colisiones=12.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=88.8% | colisiones=11.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=9.7 | spikes E ocultas=4.7 Hz | sinapsis=4710
+  [snn/retention] avoid éxito=96.0% peligro=4.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.7 Hz | sinapsis=4710
+  [snn/retention] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=13.3 | spikes E ocultas=6.8 Hz | sinapsis=4710
+  [snn/retention] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=7.0 | spikes E ocultas=6.7 Hz | sinapsis=4710
+Topología final: 182 neuronas, 4710 sinapsis; creadas=0, podadas=0
+
+=== Semilla 2 ===
+  [random/baseline] navigate éxito=33.3% peligro=0.0% timeout=66.7% pasos=48.4
+  [random/baseline] avoid éxito=28.0% peligro=30.7% timeout=41.3% pasos=38.1
+  [random/baseline] collect_return éxito=8.7% peligro=36.7% timeout=54.7% pasos=43.8
+  [random/baseline] moving_hazard éxito=26.7% peligro=36.0% timeout=37.3% pasos=36.2
+  [snn/baseline] navigate éxito=36.0% peligro=0.0% timeout=64.0% pasos=47.7 | spikes E ocultas=7.2 Hz | sinapsis=4558
+  [snn/baseline] avoid éxito=20.7% peligro=29.3% timeout=50.0% pasos=38.5 | spikes E ocultas=12.4 Hz | sinapsis=4558
+  [snn/baseline] collect_return éxito=7.3% peligro=30.7% timeout=62.0% pasos=45.3 | spikes E ocultas=12.2 Hz | sinapsis=4558
+  [snn/baseline] moving_hazard éxito=24.7% peligro=27.3% timeout=48.0% pasos=41.7 | spikes E ocultas=12.3 Hz | sinapsis=4558
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.7 | spikes E ocultas=5.3 Hz | sinapsis=4558
+    progreso 100/500 | éxito train-bloque=80.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=94.0% peligro=0.0% timeout=6.0% pasos=18.8 | spikes E ocultas=5.6 Hz | sinapsis=4558
+    progreso 200/500 | éxito train-bloque=98.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.9 | spikes E ocultas=4.9 Hz | sinapsis=4558
+    progreso 300/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.5 | spikes E ocultas=5.0 Hz | sinapsis=4558
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=10.3 | spikes E ocultas=6.3 Hz | sinapsis=4558
+    progreso 500/500 | éxito train-bloque=99.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=94.8% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.8 | spikes E ocultas=6.5 Hz | sinapsis=4558
+  [snn/retention] avoid éxito=24.7% peligro=21.3% timeout=54.0% pasos=37.7 | spikes E ocultas=12.2 Hz | sinapsis=4558
+  [snn/retention] collect_return éxito=7.3% peligro=22.7% timeout=70.0% pasos=48.2 | spikes E ocultas=12.3 Hz | sinapsis=4558
+  [snn/retention] moving_hazard éxito=32.7% peligro=18.0% timeout=49.3% pasos=36.5 | spikes E ocultas=12.1 Hz | sinapsis=4558
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=7.2 | spikes E ocultas=7.0 Hz | sinapsis=4558
+    progreso 100/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] avoid éxito=78.0% peligro=22.0% timeout=0.0% pasos=7.9 | spikes E ocultas=7.3 Hz | sinapsis=4558
+    progreso 200/500 | éxito train-bloque=86.0% | colisiones=13.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=8.1 | spikes E ocultas=7.2 Hz | sinapsis=4558
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=80.0% peligro=20.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.9 Hz | sinapsis=4558
+    progreso 400/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=82.0% peligro=18.0% timeout=0.0% pasos=6.6 | spikes E ocultas=7.2 Hz | sinapsis=4558
+    progreso 500/500 | éxito train-bloque=92.0% | colisiones=6.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=89.0% | colisiones=10.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.6 | spikes E ocultas=4.9 Hz | sinapsis=4558
+  [snn/retention] avoid éxito=87.3% peligro=12.7% timeout=0.0% pasos=7.0 | spikes E ocultas=7.2 Hz | sinapsis=4558
+  [snn/retention] collect_return éxito=85.3% peligro=14.7% timeout=0.0% pasos=14.3 | spikes E ocultas=6.9 Hz | sinapsis=4558
+  [snn/retention] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.7 Hz | sinapsis=4558
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=14.7 | spikes E ocultas=6.8 Hz | sinapsis=4558
+    progreso 100/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=15.2 | spikes E ocultas=7.0 Hz | sinapsis=4558
+    progreso 200/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=14.6 | spikes E ocultas=6.6 Hz | sinapsis=4558
+    progreso 300/500 | éxito train-bloque=84.0% | colisiones=16.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=13.6 | spikes E ocultas=6.8 Hz | sinapsis=4558
+    progreso 400/500 | éxito train-bloque=83.0% | colisiones=17.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=12.2 | spikes E ocultas=6.3 Hz | sinapsis=4558
+    progreso 500/500 | éxito train-bloque=88.0% | colisiones=12.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.8% | colisiones=14.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.2 | spikes E ocultas=4.2 Hz | sinapsis=4558
+  [snn/retention] avoid éxito=90.7% peligro=9.3% timeout=0.0% pasos=6.9 | spikes E ocultas=6.6 Hz | sinapsis=4558
+  [snn/retention] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=12.2 | spikes E ocultas=6.6 Hz | sinapsis=4558
+  [snn/retention] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.5 Hz | sinapsis=4558
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=5.7 | spikes E ocultas=6.5 Hz | sinapsis=4558
+    progreso 100/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.4 Hz | sinapsis=4558
+    progreso 200/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.4 | spikes E ocultas=6.6 Hz | sinapsis=4558
+    progreso 300/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=8.2 | spikes E ocultas=6.5 Hz | sinapsis=4558
+    progreso 400/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.6 | spikes E ocultas=5.9 Hz | sinapsis=4558
+    progreso 500/500 | éxito train-bloque=92.0% | colisiones=8.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=89.2% | colisiones=10.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.1 | spikes E ocultas=4.1 Hz | sinapsis=4558
+  [snn/retention] avoid éxito=85.3% peligro=14.7% timeout=0.0% pasos=7.5 | spikes E ocultas=6.2 Hz | sinapsis=4558
+  [snn/retention] collect_return éxito=85.3% peligro=14.7% timeout=0.0% pasos=13.8 | spikes E ocultas=5.9 Hz | sinapsis=4558
+  [snn/retention] moving_hazard éxito=96.7% peligro=3.3% timeout=0.0% pasos=7.0 | spikes E ocultas=5.9 Hz | sinapsis=4558
+Topología final: 182 neuronas, 4558 sinapsis; creadas=0, podadas=0
+
+=== Semilla 3 ===
+  [random/baseline] navigate éxito=30.7% peligro=0.0% timeout=69.3% pasos=49.7
+  [random/baseline] avoid éxito=28.0% peligro=28.7% timeout=43.3% pasos=39.7
+  [random/baseline] collect_return éxito=6.7% peligro=34.0% timeout=59.3% pasos=47.2
+  [random/baseline] moving_hazard éxito=26.7% peligro=27.3% timeout=46.0% pasos=40.3
+  [snn/baseline] navigate éxito=40.0% peligro=0.0% timeout=60.0% pasos=46.2 | spikes E ocultas=7.7 Hz | sinapsis=4721
+  [snn/baseline] avoid éxito=26.0% peligro=18.0% timeout=56.0% pasos=44.9 | spikes E ocultas=11.9 Hz | sinapsis=4721
+  [snn/baseline] collect_return éxito=7.3% peligro=20.7% timeout=72.0% pasos=50.7 | spikes E ocultas=11.9 Hz | sinapsis=4721
+  [snn/baseline] moving_hazard éxito=31.3% peligro=20.7% timeout=48.0% pasos=41.3 | spikes E ocultas=11.9 Hz | sinapsis=4721
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.2 | spikes E ocultas=5.0 Hz | sinapsis=4721
+    progreso 100/500 | éxito train-bloque=81.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.6 | spikes E ocultas=5.1 Hz | sinapsis=4721
+    progreso 200/500 | éxito train-bloque=98.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.3 | spikes E ocultas=5.0 Hz | sinapsis=4721
+    progreso 300/500 | éxito train-bloque=98.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.3 | spikes E ocultas=5.3 Hz | sinapsis=4721
+    progreso 400/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.5 | spikes E ocultas=5.7 Hz | sinapsis=4721
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=95.2% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.8 | spikes E ocultas=5.6 Hz | sinapsis=4721
+  [snn/retention] avoid éxito=88.7% peligro=11.3% timeout=0.0% pasos=10.3 | spikes E ocultas=9.5 Hz | sinapsis=4721
+  [snn/retention] collect_return éxito=80.7% peligro=19.3% timeout=0.0% pasos=18.2 | spikes E ocultas=9.5 Hz | sinapsis=4721
+  [snn/retention] moving_hazard éxito=90.7% peligro=9.3% timeout=0.0% pasos=8.6 | spikes E ocultas=9.5 Hz | sinapsis=4721
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.2 Hz | sinapsis=4721
+    progreso 100/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] avoid éxito=96.0% peligro=4.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.7 Hz | sinapsis=4721
+    progreso 200/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.6 Hz | sinapsis=4721
+    progreso 300/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] avoid éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.0 | spikes E ocultas=6.1 Hz | sinapsis=4721
+    progreso 400/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.7 | spikes E ocultas=6.0 Hz | sinapsis=4721
+    progreso 500/500 | éxito train-bloque=88.0% | colisiones=12.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=91.2% | colisiones=8.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.6 | spikes E ocultas=4.6 Hz | sinapsis=4721
+  [snn/retention] avoid éxito=90.7% peligro=9.3% timeout=0.0% pasos=8.2 | spikes E ocultas=6.1 Hz | sinapsis=4721
+  [snn/retention] collect_return éxito=80.7% peligro=18.7% timeout=0.7% pasos=15.5 | spikes E ocultas=6.1 Hz | sinapsis=4721
+  [snn/retention] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.7 | spikes E ocultas=6.3 Hz | sinapsis=4721
+  [snn/learning_curve] collect_return éxito=80.0% peligro=20.0% timeout=0.0% pasos=12.4 | spikes E ocultas=6.2 Hz | sinapsis=4721
+    progreso 100/500 | éxito train-bloque=85.0% | colisiones=15.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=12.7 | spikes E ocultas=5.9 Hz | sinapsis=4721
+    progreso 200/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=12.0 | spikes E ocultas=5.7 Hz | sinapsis=4721
+    progreso 300/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=12.5 | spikes E ocultas=5.9 Hz | sinapsis=4721
+    progreso 400/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] collect_return éxito=80.0% peligro=20.0% timeout=0.0% pasos=13.3 | spikes E ocultas=5.8 Hz | sinapsis=4721
+    progreso 500/500 | éxito train-bloque=83.0% | colisiones=17.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=86.2% | colisiones=13.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.9 | spikes E ocultas=4.0 Hz | sinapsis=4721
+  [snn/retention] avoid éxito=93.3% peligro=6.7% timeout=0.0% pasos=6.9 | spikes E ocultas=5.8 Hz | sinapsis=4721
+  [snn/retention] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=13.2 | spikes E ocultas=5.8 Hz | sinapsis=4721
+  [snn/retention] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.8 | spikes E ocultas=5.8 Hz | sinapsis=4721
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.2 | spikes E ocultas=6.1 Hz | sinapsis=4721
+    progreso 100/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.2 Hz | sinapsis=4721
+    progreso 200/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=8.6 | spikes E ocultas=6.0 Hz | sinapsis=4721
+    progreso 300/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=8.0% timeout=2.0% pasos=10.1 | spikes E ocultas=5.6 Hz | sinapsis=4721
+    progreso 400/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=7.0 | spikes E ocultas=5.5 Hz | sinapsis=4721
+    progreso 500/500 | éxito train-bloque=91.0% | colisiones=8.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=90.6% | colisiones=9.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.8 | spikes E ocultas=3.9 Hz | sinapsis=4721
+  [snn/retention] avoid éxito=92.7% peligro=7.3% timeout=0.0% pasos=7.2 | spikes E ocultas=5.5 Hz | sinapsis=4721
+  [snn/retention] collect_return éxito=85.3% peligro=14.7% timeout=0.0% pasos=13.0 | spikes E ocultas=5.6 Hz | sinapsis=4721
+  [snn/retention] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.4 | spikes E ocultas=5.6 Hz | sinapsis=4721
+Topología final: 182 neuronas, 4721 sinapsis; creadas=0, podadas=0
+
+=== Semilla 4 ===
+  [random/baseline] navigate éxito=32.7% peligro=0.0% timeout=67.3% pasos=49.8
+  [random/baseline] avoid éxito=27.3% peligro=27.3% timeout=45.3% pasos=41.2
+  [random/baseline] collect_return éxito=8.7% peligro=27.3% timeout=64.0% pasos=48.3
+  [random/baseline] moving_hazard éxito=28.7% peligro=33.3% timeout=38.0% pasos=39.7
+  [snn/baseline] navigate éxito=16.7% peligro=0.0% timeout=83.3% pasos=54.1 | spikes E ocultas=8.0 Hz | sinapsis=4598
+  [snn/baseline] avoid éxito=12.0% peligro=24.0% timeout=64.0% pasos=46.1 | spikes E ocultas=12.1 Hz | sinapsis=4598
+  [snn/baseline] collect_return éxito=2.0% peligro=27.3% timeout=70.7% pasos=48.5 | spikes E ocultas=12.1 Hz | sinapsis=4598
+  [snn/baseline] moving_hazard éxito=12.7% peligro=26.7% timeout=60.7% pasos=47.2 | spikes E ocultas=12.3 Hz | sinapsis=4598
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.1 | spikes E ocultas=5.5 Hz | sinapsis=4598
+    progreso 100/500 | éxito train-bloque=72.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.5 | spikes E ocultas=6.7 Hz | sinapsis=4598
+    progreso 200/500 | éxito train-bloque=93.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.6 | spikes E ocultas=7.9 Hz | sinapsis=4598
+    progreso 300/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.5 | spikes E ocultas=6.8 Hz | sinapsis=4598
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=10.0 | spikes E ocultas=6.0 Hz | sinapsis=4598
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=92.4% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.9 | spikes E ocultas=6.3 Hz | sinapsis=4598
+  [snn/retention] avoid éxito=79.3% peligro=16.0% timeout=4.7% pasos=15.8 | spikes E ocultas=9.8 Hz | sinapsis=4598
+  [snn/retention] collect_return éxito=72.0% peligro=18.7% timeout=9.3% pasos=26.5 | spikes E ocultas=9.9 Hz | sinapsis=4598
+  [snn/retention] moving_hazard éxito=88.7% peligro=9.3% timeout=2.0% pasos=13.1 | spikes E ocultas=9.7 Hz | sinapsis=4598
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=7.6 | spikes E ocultas=6.7 Hz | sinapsis=4598
+    progreso 100/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=9.3 | spikes E ocultas=7.0 Hz | sinapsis=4598
+    progreso 200/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] avoid éxito=80.0% peligro=20.0% timeout=0.0% pasos=6.2 | spikes E ocultas=6.9 Hz | sinapsis=4598
+    progreso 300/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] avoid éxito=82.0% peligro=18.0% timeout=0.0% pasos=6.6 | spikes E ocultas=7.1 Hz | sinapsis=4598
+    progreso 400/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] avoid éxito=88.0% peligro=12.0% timeout=0.0% pasos=8.0 | spikes E ocultas=7.0 Hz | sinapsis=4598
+    progreso 500/500 | éxito train-bloque=89.0% | colisiones=10.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=91.2% | colisiones=8.6% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.2 | spikes E ocultas=5.6 Hz | sinapsis=4598
+  [snn/retention] avoid éxito=90.0% peligro=10.0% timeout=0.0% pasos=7.9 | spikes E ocultas=7.0 Hz | sinapsis=4598
+  [snn/retention] collect_return éxito=84.7% peligro=15.3% timeout=0.0% pasos=14.2 | spikes E ocultas=7.0 Hz | sinapsis=4598
+  [snn/retention] moving_hazard éxito=90.7% peligro=9.3% timeout=0.0% pasos=7.5 | spikes E ocultas=7.0 Hz | sinapsis=4598
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=15.1 | spikes E ocultas=6.8 Hz | sinapsis=4598
+    progreso 100/500 | éxito train-bloque=84.0% | colisiones=16.0%
+  [snn/learning_curve] collect_return éxito=80.0% peligro=20.0% timeout=0.0% pasos=13.3 | spikes E ocultas=6.8 Hz | sinapsis=4598
+    progreso 200/500 | éxito train-bloque=84.0% | colisiones=16.0%
+  [snn/learning_curve] collect_return éxito=76.0% peligro=24.0% timeout=0.0% pasos=13.2 | spikes E ocultas=7.1 Hz | sinapsis=4598
+    progreso 300/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=74.0% peligro=26.0% timeout=0.0% pasos=13.1 | spikes E ocultas=6.8 Hz | sinapsis=4598
+    progreso 400/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=13.5 | spikes E ocultas=6.9 Hz | sinapsis=4598
+    progreso 500/500 | éxito train-bloque=85.0% | colisiones=15.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.8% | colisiones=14.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.5 | spikes E ocultas=5.1 Hz | sinapsis=4598
+  [snn/retention] avoid éxito=92.7% peligro=7.3% timeout=0.0% pasos=6.2 | spikes E ocultas=6.4 Hz | sinapsis=4598
+  [snn/retention] collect_return éxito=86.7% peligro=13.3% timeout=0.0% pasos=12.2 | spikes E ocultas=6.6 Hz | sinapsis=4598
+  [snn/retention] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.5 Hz | sinapsis=4598
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.6 Hz | sinapsis=4598
+    progreso 100/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.8 Hz | sinapsis=4598
+    progreso 200/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=7.0 | spikes E ocultas=6.9 Hz | sinapsis=4598
+    progreso 300/500 | éxito train-bloque=95.0% | colisiones=5.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.8 | spikes E ocultas=7.0 Hz | sinapsis=4598
+    progreso 400/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.3 Hz | sinapsis=4598
+    progreso 500/500 | éxito train-bloque=95.0% | colisiones=5.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=93.8% | colisiones=6.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.7 | spikes E ocultas=4.6 Hz | sinapsis=4598
+  [snn/retention] avoid éxito=88.0% peligro=12.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.3 Hz | sinapsis=4598
+  [snn/retention] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=14.7 | spikes E ocultas=6.3 Hz | sinapsis=4598
+  [snn/retention] moving_hazard éxito=91.3% peligro=8.7% timeout=0.0% pasos=7.0 | spikes E ocultas=6.2 Hz | sinapsis=4598
+Topología final: 182 neuronas, 4598 sinapsis; creadas=0, podadas=0
+
+=== Semilla 5 ===
+  [random/baseline] navigate éxito=40.7% peligro=0.0% timeout=59.3% pasos=47.3
+  [random/baseline] avoid éxito=25.3% peligro=26.0% timeout=48.7% pasos=40.7
+  [random/baseline] collect_return éxito=10.0% peligro=33.3% timeout=56.7% pasos=42.9
+  [random/baseline] moving_hazard éxito=28.0% peligro=31.3% timeout=40.7% pasos=39.0
+  [snn/baseline] navigate éxito=13.3% peligro=0.0% timeout=86.7% pasos=55.1 | spikes E ocultas=7.7 Hz | sinapsis=4668
+  [snn/baseline] avoid éxito=11.3% peligro=11.3% timeout=77.3% pasos=51.4 | spikes E ocultas=12.2 Hz | sinapsis=4668
+  [snn/baseline] collect_return éxito=1.3% peligro=7.3% timeout=91.3% pasos=55.7 | spikes E ocultas=12.3 Hz | sinapsis=4668
+  [snn/baseline] moving_hazard éxito=16.0% peligro=14.0% timeout=70.0% pasos=49.4 | spikes E ocultas=12.1 Hz | sinapsis=4668
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=10.4 | spikes E ocultas=4.5 Hz | sinapsis=4668
+    progreso 100/500 | éxito train-bloque=77.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.8 | spikes E ocultas=3.8 Hz | sinapsis=4668
+    progreso 200/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=9.2 | spikes E ocultas=4.3 Hz | sinapsis=4668
+    progreso 300/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.7 | spikes E ocultas=4.3 Hz | sinapsis=4668
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.5 | spikes E ocultas=5.2 Hz | sinapsis=4668
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=95.0% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.9 | spikes E ocultas=5.3 Hz | sinapsis=4668
+  [snn/retention] avoid éxito=72.7% peligro=7.3% timeout=20.0% pasos=22.7 | spikes E ocultas=11.6 Hz | sinapsis=4668
+  [snn/retention] collect_return éxito=40.7% peligro=18.7% timeout=40.7% pasos=37.2 | spikes E ocultas=11.6 Hz | sinapsis=4668
+  [snn/retention] moving_hazard éxito=68.0% peligro=14.0% timeout=18.0% pasos=25.2 | spikes E ocultas=11.5 Hz | sinapsis=4668
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.0 | spikes E ocultas=6.7 Hz | sinapsis=4668
+    progreso 100/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.3 Hz | sinapsis=4668
+    progreso 200/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=96.0% peligro=2.0% timeout=2.0% pasos=13.4 | spikes E ocultas=7.2 Hz | sinapsis=4668
+    progreso 300/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.0 Hz | sinapsis=4668
+    progreso 400/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=96.0% peligro=4.0% timeout=0.0% pasos=9.3 | spikes E ocultas=7.0 Hz | sinapsis=4668
+    progreso 500/500 | éxito train-bloque=91.0% | colisiones=9.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=91.0% | colisiones=9.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.7 | spikes E ocultas=4.9 Hz | sinapsis=4668
+  [snn/retention] avoid éxito=94.7% peligro=5.3% timeout=0.0% pasos=9.9 | spikes E ocultas=6.9 Hz | sinapsis=4668
+  [snn/retention] collect_return éxito=84.7% peligro=14.0% timeout=1.3% pasos=18.5 | spikes E ocultas=6.9 Hz | sinapsis=4668
+  [snn/retention] moving_hazard éxito=93.3% peligro=6.7% timeout=0.0% pasos=8.4 | spikes E ocultas=7.0 Hz | sinapsis=4668
+  [snn/learning_curve] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=13.4 | spikes E ocultas=6.1 Hz | sinapsis=4668
+    progreso 100/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=11.8 | spikes E ocultas=5.9 Hz | sinapsis=4668
+    progreso 200/500 | éxito train-bloque=83.0% | colisiones=17.0%
+  [snn/learning_curve] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=13.2 | spikes E ocultas=5.5 Hz | sinapsis=4668
+    progreso 300/500 | éxito train-bloque=85.0% | colisiones=15.0%
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=12.8 | spikes E ocultas=5.6 Hz | sinapsis=4668
+    progreso 400/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] collect_return éxito=94.0% peligro=6.0% timeout=0.0% pasos=12.4 | spikes E ocultas=5.8 Hz | sinapsis=4668
+    progreso 500/500 | éxito train-bloque=79.0% | colisiones=21.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=84.4% | colisiones=15.6% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.4 | spikes E ocultas=4.3 Hz | sinapsis=4668
+  [snn/retention] avoid éxito=93.3% peligro=6.7% timeout=0.0% pasos=6.5 | spikes E ocultas=5.8 Hz | sinapsis=4668
+  [snn/retention] collect_return éxito=87.3% peligro=12.7% timeout=0.0% pasos=12.7 | spikes E ocultas=5.7 Hz | sinapsis=4668
+  [snn/retention] moving_hazard éxito=94.7% peligro=5.3% timeout=0.0% pasos=6.8 | spikes E ocultas=5.9 Hz | sinapsis=4668
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.2 | spikes E ocultas=5.7 Hz | sinapsis=4668
+    progreso 100/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.8 | spikes E ocultas=5.9 Hz | sinapsis=4668
+    progreso 200/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.4 Hz | sinapsis=4668
+    progreso 300/500 | éxito train-bloque=96.0% | colisiones=4.0%
+  [snn/learning_curve] moving_hazard éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.1 Hz | sinapsis=4668
+    progreso 400/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=8.6 | spikes E ocultas=6.8 Hz | sinapsis=4668
+    progreso 500/500 | éxito train-bloque=89.0% | colisiones=11.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=90.6% | colisiones=9.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.0 | spikes E ocultas=5.3 Hz | sinapsis=4668
+  [snn/retention] avoid éxito=96.7% peligro=3.3% timeout=0.0% pasos=8.8 | spikes E ocultas=6.8 Hz | sinapsis=4668
+  [snn/retention] collect_return éxito=82.7% peligro=16.0% timeout=1.3% pasos=16.8 | spikes E ocultas=6.8 Hz | sinapsis=4668
+  [snn/retention] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=9.0 | spikes E ocultas=6.8 Hz | sinapsis=4668
+Topología final: 182 neuronas, 4668 sinapsis; creadas=0, podadas=0
+
+=== Semilla 6 ===
+  [random/baseline] navigate éxito=42.7% peligro=0.0% timeout=57.3% pasos=46.6
+  [random/baseline] avoid éxito=32.0% peligro=32.7% timeout=35.3% pasos=34.9
+  [random/baseline] collect_return éxito=8.0% peligro=32.7% timeout=59.3% pasos=46.4
+  [random/baseline] moving_hazard éxito=26.0% peligro=33.3% timeout=40.7% pasos=38.7
+  [snn/baseline] navigate éxito=32.0% peligro=0.0% timeout=68.0% pasos=47.0 | spikes E ocultas=8.1 Hz | sinapsis=4542
+  [snn/baseline] avoid éxito=18.7% peligro=22.0% timeout=59.3% pasos=42.6 | spikes E ocultas=11.9 Hz | sinapsis=4542
+  [snn/baseline] collect_return éxito=4.7% peligro=25.3% timeout=70.0% pasos=48.0 | spikes E ocultas=11.9 Hz | sinapsis=4542
+  [snn/baseline] moving_hazard éxito=24.0% peligro=18.0% timeout=58.0% pasos=41.2 | spikes E ocultas=11.9 Hz | sinapsis=4542
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.3 | spikes E ocultas=5.3 Hz | sinapsis=4542
+    progreso 100/500 | éxito train-bloque=80.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=90.0% peligro=0.0% timeout=10.0% pasos=15.5 | spikes E ocultas=5.7 Hz | sinapsis=4542
+    progreso 200/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.9 | spikes E ocultas=5.3 Hz | sinapsis=4542
+    progreso 300/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.1 | spikes E ocultas=4.9 Hz | sinapsis=4542
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.2 | spikes E ocultas=4.9 Hz | sinapsis=4542
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=95.6% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.8 | spikes E ocultas=5.0 Hz | sinapsis=4542
+  [snn/retention] avoid éxito=93.3% peligro=5.3% timeout=1.3% pasos=11.7 | spikes E ocultas=11.4 Hz | sinapsis=4542
+  [snn/retention] collect_return éxito=83.3% peligro=16.0% timeout=0.7% pasos=19.1 | spikes E ocultas=11.3 Hz | sinapsis=4542
+  [snn/retention] moving_hazard éxito=85.3% peligro=13.3% timeout=1.3% pasos=11.4 | spikes E ocultas=11.3 Hz | sinapsis=4542
+  [snn/learning_curve] avoid éxito=88.0% peligro=12.0% timeout=0.0% pasos=7.6 | spikes E ocultas=6.5 Hz | sinapsis=4542
+    progreso 100/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=90.0% peligro=10.0% timeout=0.0% pasos=7.0 | spikes E ocultas=6.2 Hz | sinapsis=4542
+    progreso 200/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.3 Hz | sinapsis=4542
+    progreso 300/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] avoid éxito=76.0% peligro=18.0% timeout=6.0% pasos=12.5 | spikes E ocultas=7.0 Hz | sinapsis=4542
+    progreso 400/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] avoid éxito=84.0% peligro=14.0% timeout=2.0% pasos=10.0 | spikes E ocultas=6.1 Hz | sinapsis=4542
+    progreso 500/500 | éxito train-bloque=91.0% | colisiones=9.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=90.0% | colisiones=10.0% | episodios=500
+  [snn/retention] navigate éxito=84.0% peligro=0.0% timeout=16.0% pasos=21.7 | spikes E ocultas=4.0 Hz | sinapsis=4542
+  [snn/retention] avoid éxito=86.7% peligro=12.7% timeout=0.7% pasos=9.9 | spikes E ocultas=6.1 Hz | sinapsis=4542
+  [snn/retention] collect_return éxito=82.7% peligro=15.3% timeout=2.0% pasos=19.5 | spikes E ocultas=6.1 Hz | sinapsis=4542
+  [snn/retention] moving_hazard éxito=90.7% peligro=8.7% timeout=0.7% pasos=10.3 | spikes E ocultas=6.0 Hz | sinapsis=4542
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=14.7 | spikes E ocultas=6.1 Hz | sinapsis=4542
+    progreso 100/500 | éxito train-bloque=80.0% | colisiones=20.0%
+  [snn/learning_curve] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=14.5 | spikes E ocultas=7.1 Hz | sinapsis=4542
+    progreso 200/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=12.6 | spikes E ocultas=6.2 Hz | sinapsis=4542
+    progreso 300/500 | éxito train-bloque=82.0% | colisiones=18.0%
+  [snn/learning_curve] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=18.0 | spikes E ocultas=5.6 Hz | sinapsis=4542
+    progreso 400/500 | éxito train-bloque=85.0% | colisiones=15.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=13.1 | spikes E ocultas=5.8 Hz | sinapsis=4542
+    progreso 500/500 | éxito train-bloque=93.0% | colisiones=7.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.2% | colisiones=14.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.1 | spikes E ocultas=4.2 Hz | sinapsis=4542
+  [snn/retention] avoid éxito=92.7% peligro=7.3% timeout=0.0% pasos=6.5 | spikes E ocultas=5.8 Hz | sinapsis=4542
+  [snn/retention] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=13.5 | spikes E ocultas=5.8 Hz | sinapsis=4542
+  [snn/retention] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.9 | spikes E ocultas=5.8 Hz | sinapsis=4542
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.2 | spikes E ocultas=6.3 Hz | sinapsis=4542
+    progreso 100/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=8.0 | spikes E ocultas=6.1 Hz | sinapsis=4542
+    progreso 200/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.2 | spikes E ocultas=7.2 Hz | sinapsis=4542
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=8.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=5.8 | spikes E ocultas=6.6 Hz | sinapsis=4542
+    progreso 400/500 | éxito train-bloque=92.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=6.0 | spikes E ocultas=6.8 Hz | sinapsis=4542
+    progreso 500/500 | éxito train-bloque=94.0% | colisiones=6.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=91.2% | colisiones=8.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.3 | spikes E ocultas=5.0 Hz | sinapsis=4542
+  [snn/retention] avoid éxito=90.7% peligro=9.3% timeout=0.0% pasos=6.5 | spikes E ocultas=6.5 Hz | sinapsis=4542
+  [snn/retention] collect_return éxito=83.3% peligro=16.7% timeout=0.0% pasos=12.5 | spikes E ocultas=6.5 Hz | sinapsis=4542
+  [snn/retention] moving_hazard éxito=92.7% peligro=7.3% timeout=0.0% pasos=6.7 | spikes E ocultas=6.6 Hz | sinapsis=4542
+Topología final: 182 neuronas, 4542 sinapsis; creadas=0, podadas=0
+
+=== Semilla 7 ===
+  [random/baseline] navigate éxito=42.7% peligro=0.0% timeout=57.3% pasos=46.5
+  [random/baseline] avoid éxito=22.0% peligro=34.0% timeout=44.0% pasos=38.5
+  [random/baseline] collect_return éxito=9.3% peligro=34.7% timeout=56.0% pasos=46.1
+  [random/baseline] moving_hazard éxito=23.3% peligro=29.3% timeout=47.3% pasos=43.1
+  [snn/baseline] navigate éxito=22.0% peligro=0.0% timeout=78.0% pasos=52.0 | spikes E ocultas=8.5 Hz | sinapsis=4699
+  [snn/baseline] avoid éxito=22.7% peligro=23.3% timeout=54.0% pasos=41.6 | spikes E ocultas=13.4 Hz | sinapsis=4699
+  [snn/baseline] collect_return éxito=3.3% peligro=18.0% timeout=78.7% pasos=52.5 | spikes E ocultas=13.4 Hz | sinapsis=4699
+  [snn/baseline] moving_hazard éxito=22.0% peligro=17.3% timeout=60.7% pasos=45.8 | spikes E ocultas=13.3 Hz | sinapsis=4699
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.8 | spikes E ocultas=4.1 Hz | sinapsis=4699
+    progreso 100/500 | éxito train-bloque=80.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=13.3 | spikes E ocultas=5.5 Hz | sinapsis=4699
+    progreso 200/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=74.0% peligro=0.0% timeout=26.0% pasos=30.5 | spikes E ocultas=7.0 Hz | sinapsis=4699
+    progreso 300/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.2 | spikes E ocultas=5.5 Hz | sinapsis=4699
+    progreso 400/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.3 | spikes E ocultas=6.3 Hz | sinapsis=4699
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=94.6% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=11.5 | spikes E ocultas=6.5 Hz | sinapsis=4699
+  [snn/retention] avoid éxito=48.7% peligro=14.0% timeout=37.3% pasos=29.3 | spikes E ocultas=12.6 Hz | sinapsis=4699
+  [snn/retention] collect_return éxito=17.3% peligro=13.3% timeout=69.3% pasos=49.2 | spikes E ocultas=12.6 Hz | sinapsis=4699
+  [snn/retention] moving_hazard éxito=60.0% peligro=13.3% timeout=26.7% pasos=24.9 | spikes E ocultas=12.6 Hz | sinapsis=4699
+  [snn/learning_curve] avoid éxito=84.0% peligro=16.0% timeout=0.0% pasos=6.8 | spikes E ocultas=7.2 Hz | sinapsis=4699
+    progreso 100/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.0 | spikes E ocultas=7.4 Hz | sinapsis=4699
+    progreso 200/500 | éxito train-bloque=95.0% | colisiones=5.0%
+  [snn/learning_curve] avoid éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.8 Hz | sinapsis=4699
+    progreso 300/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.0 | spikes E ocultas=7.2 Hz | sinapsis=4699
+    progreso 400/500 | éxito train-bloque=95.0% | colisiones=5.0%
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.0 | spikes E ocultas=7.0 Hz | sinapsis=4699
+    progreso 500/500 | éxito train-bloque=94.0% | colisiones=5.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=93.4% | colisiones=6.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.1 | spikes E ocultas=5.0 Hz | sinapsis=4699
+  [snn/retention] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.7 Hz | sinapsis=4699
+  [snn/retention] collect_return éxito=82.7% peligro=17.3% timeout=0.0% pasos=13.1 | spikes E ocultas=6.8 Hz | sinapsis=4699
+  [snn/retention] moving_hazard éxito=86.7% peligro=13.3% timeout=0.0% pasos=7.3 | spikes E ocultas=6.8 Hz | sinapsis=4699
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=12.3 | spikes E ocultas=6.7 Hz | sinapsis=4699
+    progreso 100/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=11.9 | spikes E ocultas=6.7 Hz | sinapsis=4699
+    progreso 200/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=12.6 | spikes E ocultas=6.8 Hz | sinapsis=4699
+    progreso 300/500 | éxito train-bloque=87.0% | colisiones=13.0%
+  [snn/learning_curve] collect_return éxito=94.0% peligro=6.0% timeout=0.0% pasos=13.3 | spikes E ocultas=7.1 Hz | sinapsis=4699
+    progreso 400/500 | éxito train-bloque=84.0% | colisiones=16.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=12.5 | spikes E ocultas=6.9 Hz | sinapsis=4699
+    progreso 500/500 | éxito train-bloque=85.0% | colisiones=15.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.8% | colisiones=14.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.9 | spikes E ocultas=4.6 Hz | sinapsis=4699
+  [snn/retention] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.9 Hz | sinapsis=4699
+  [snn/retention] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=13.0 | spikes E ocultas=6.8 Hz | sinapsis=4699
+  [snn/retention] moving_hazard éxito=94.7% peligro=5.3% timeout=0.0% pasos=6.3 | spikes E ocultas=6.9 Hz | sinapsis=4699
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.7 Hz | sinapsis=4699
+    progreso 100/500 | éxito train-bloque=85.0% | colisiones=15.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.2 | spikes E ocultas=6.8 Hz | sinapsis=4699
+    progreso 200/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.6 | spikes E ocultas=6.7 Hz | sinapsis=4699
+    progreso 300/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.5 Hz | sinapsis=4699
+    progreso 400/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=9.2 | spikes E ocultas=6.3 Hz | sinapsis=4699
+    progreso 500/500 | éxito train-bloque=95.0% | colisiones=5.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=90.6% | colisiones=9.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=9.3 | spikes E ocultas=4.5 Hz | sinapsis=4699
+  [snn/retention] avoid éxito=90.0% peligro=10.0% timeout=0.0% pasos=7.3 | spikes E ocultas=6.6 Hz | sinapsis=4699
+  [snn/retention] collect_return éxito=92.7% peligro=7.3% timeout=0.0% pasos=15.8 | spikes E ocultas=6.6 Hz | sinapsis=4699
+  [snn/retention] moving_hazard éxito=93.3% peligro=6.7% timeout=0.0% pasos=8.2 | spikes E ocultas=6.3 Hz | sinapsis=4699
+Topología final: 182 neuronas, 4699 sinapsis; creadas=0, podadas=0
+
+=== Semilla 8 ===
+  [random/baseline] navigate éxito=33.3% peligro=0.0% timeout=66.7% pasos=49.5
+  [random/baseline] avoid éxito=30.7% peligro=20.7% timeout=48.7% pasos=41.0
+  [random/baseline] collect_return éxito=9.3% peligro=32.0% timeout=58.7% pasos=45.3
+  [random/baseline] moving_hazard éxito=26.0% peligro=26.0% timeout=48.0% pasos=41.9
+  [snn/baseline] navigate éxito=30.0% peligro=0.0% timeout=70.0% pasos=50.5 | spikes E ocultas=8.5 Hz | sinapsis=4709
+  [snn/baseline] avoid éxito=24.7% peligro=32.0% timeout=43.3% pasos=36.6 | spikes E ocultas=12.5 Hz | sinapsis=4709
+  [snn/baseline] collect_return éxito=8.0% peligro=41.3% timeout=50.7% pasos=43.2 | spikes E ocultas=12.4 Hz | sinapsis=4709
+  [snn/baseline] moving_hazard éxito=26.0% peligro=36.7% timeout=37.3% pasos=36.7 | spikes E ocultas=12.4 Hz | sinapsis=4709
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=13.5 | spikes E ocultas=3.7 Hz | sinapsis=4709
+    progreso 100/500 | éxito train-bloque=87.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=98.0% peligro=0.0% timeout=2.0% pasos=13.3 | spikes E ocultas=5.2 Hz | sinapsis=4709
+    progreso 200/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=12.1 | spikes E ocultas=5.5 Hz | sinapsis=4709
+    progreso 300/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.1 | spikes E ocultas=5.4 Hz | sinapsis=4709
+    progreso 400/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=98.0% peligro=0.0% timeout=2.0% pasos=12.3 | spikes E ocultas=5.7 Hz | sinapsis=4709
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=96.4% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=98.7% peligro=0.0% timeout=1.3% pasos=12.4 | spikes E ocultas=5.6 Hz | sinapsis=4709
+  [snn/retention] avoid éxito=48.0% peligro=20.7% timeout=31.3% pasos=30.7 | spikes E ocultas=10.7 Hz | sinapsis=4709
+  [snn/retention] collect_return éxito=22.0% peligro=28.0% timeout=50.0% pasos=41.1 | spikes E ocultas=10.8 Hz | sinapsis=4709
+  [snn/retention] moving_hazard éxito=50.7% peligro=22.7% timeout=26.7% pasos=25.9 | spikes E ocultas=10.6 Hz | sinapsis=4709
+  [snn/learning_curve] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=8.2 | spikes E ocultas=7.1 Hz | sinapsis=4709
+    progreso 100/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.6 | spikes E ocultas=6.6 Hz | sinapsis=4709
+    progreso 200/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] avoid éxito=92.0% peligro=6.0% timeout=2.0% pasos=12.3 | spikes E ocultas=7.0 Hz | sinapsis=4709
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=6.3 | spikes E ocultas=6.6 Hz | sinapsis=4709
+    progreso 400/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.4 | spikes E ocultas=6.7 Hz | sinapsis=4709
+    progreso 500/500 | éxito train-bloque=95.0% | colisiones=5.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=91.0% | colisiones=9.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.9 | spikes E ocultas=5.0 Hz | sinapsis=4709
+  [snn/retention] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.6 Hz | sinapsis=4709
+  [snn/retention] collect_return éxito=85.3% peligro=14.7% timeout=0.0% pasos=12.3 | spikes E ocultas=6.6 Hz | sinapsis=4709
+  [snn/retention] moving_hazard éxito=94.7% peligro=5.3% timeout=0.0% pasos=7.0 | spikes E ocultas=6.5 Hz | sinapsis=4709
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=11.5 | spikes E ocultas=6.2 Hz | sinapsis=4709
+    progreso 100/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=10.8 | spikes E ocultas=6.2 Hz | sinapsis=4709
+    progreso 200/500 | éxito train-bloque=84.0% | colisiones=16.0%
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=10.5 | spikes E ocultas=6.4 Hz | sinapsis=4709
+    progreso 300/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=10.9 | spikes E ocultas=6.1 Hz | sinapsis=4709
+    progreso 400/500 | éxito train-bloque=82.0% | colisiones=18.0%
+  [snn/learning_curve] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=11.1 | spikes E ocultas=6.1 Hz | sinapsis=4709
+    progreso 500/500 | éxito train-bloque=86.0% | colisiones=14.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=85.6% | colisiones=14.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.5 | spikes E ocultas=4.6 Hz | sinapsis=4709
+  [snn/retention] avoid éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.4 | spikes E ocultas=6.3 Hz | sinapsis=4709
+  [snn/retention] collect_return éxito=83.3% peligro=16.7% timeout=0.0% pasos=11.1 | spikes E ocultas=6.2 Hz | sinapsis=4709
+  [snn/retention] moving_hazard éxito=92.7% peligro=7.3% timeout=0.0% pasos=6.1 | spikes E ocultas=6.4 Hz | sinapsis=4709
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.2 Hz | sinapsis=4709
+    progreso 100/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=5.8 | spikes E ocultas=6.6 Hz | sinapsis=4709
+    progreso 200/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.2 | spikes E ocultas=6.5 Hz | sinapsis=4709
+    progreso 300/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=8.4 | spikes E ocultas=6.3 Hz | sinapsis=4709
+    progreso 400/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.0 | spikes E ocultas=6.0 Hz | sinapsis=4709
+    progreso 500/500 | éxito train-bloque=94.0% | colisiones=6.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=93.0% | colisiones=7.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.1 | spikes E ocultas=4.6 Hz | sinapsis=4709
+  [snn/retention] avoid éxito=93.3% peligro=6.7% timeout=0.0% pasos=6.3 | spikes E ocultas=6.0 Hz | sinapsis=4709
+  [snn/retention] collect_return éxito=84.0% peligro=16.0% timeout=0.0% pasos=11.0 | spikes E ocultas=6.1 Hz | sinapsis=4709
+  [snn/retention] moving_hazard éxito=94.7% peligro=5.3% timeout=0.0% pasos=6.3 | spikes E ocultas=6.1 Hz | sinapsis=4709
+Topología final: 182 neuronas, 4709 sinapsis; creadas=0, podadas=0
+
+=== Semilla 9 ===
+  [random/baseline] navigate éxito=36.7% peligro=0.0% timeout=63.3% pasos=47.4
+  [random/baseline] avoid éxito=29.3% peligro=28.7% timeout=42.0% pasos=37.6
+  [random/baseline] collect_return éxito=6.7% peligro=35.3% timeout=58.0% pasos=45.7
+  [random/baseline] moving_hazard éxito=23.3% peligro=29.3% timeout=47.3% pasos=42.2
+  [snn/baseline] navigate éxito=34.0% peligro=0.0% timeout=66.0% pasos=48.1 | spikes E ocultas=7.9 Hz | sinapsis=4604
+  [snn/baseline] avoid éxito=30.0% peligro=22.7% timeout=47.3% pasos=37.8 | spikes E ocultas=13.3 Hz | sinapsis=4604
+  [snn/baseline] collect_return éxito=6.0% peligro=22.7% timeout=71.3% pasos=48.6 | spikes E ocultas=13.1 Hz | sinapsis=4604
+  [snn/baseline] moving_hazard éxito=36.0% peligro=22.0% timeout=42.0% pasos=36.5 | spikes E ocultas=13.1 Hz | sinapsis=4604
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.8 | spikes E ocultas=5.1 Hz | sinapsis=4604
+    progreso 100/500 | éxito train-bloque=80.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.1 | spikes E ocultas=5.1 Hz | sinapsis=4604
+    progreso 200/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.6 | spikes E ocultas=5.3 Hz | sinapsis=4604
+    progreso 300/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=6.6 | spikes E ocultas=6.1 Hz | sinapsis=4604
+    progreso 400/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.6 | spikes E ocultas=5.5 Hz | sinapsis=4604
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=95.2% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.2 | spikes E ocultas=5.3 Hz | sinapsis=4604
+  [snn/retention] avoid éxito=80.0% peligro=16.7% timeout=3.3% pasos=15.5 | spikes E ocultas=11.4 Hz | sinapsis=4604
+  [snn/retention] collect_return éxito=65.3% peligro=18.7% timeout=16.0% pasos=30.1 | spikes E ocultas=11.5 Hz | sinapsis=4604
+  [snn/retention] moving_hazard éxito=79.3% peligro=16.0% timeout=4.7% pasos=16.5 | spikes E ocultas=11.3 Hz | sinapsis=4604
+  [snn/learning_curve] avoid éxito=96.0% peligro=4.0% timeout=0.0% pasos=9.1 | spikes E ocultas=7.1 Hz | sinapsis=4604
+    progreso 100/500 | éxito train-bloque=90.0% | colisiones=10.0%
+  [snn/learning_curve] avoid éxito=90.0% peligro=8.0% timeout=2.0% pasos=10.1 | spikes E ocultas=6.9 Hz | sinapsis=4604
+    progreso 200/500 | éxito train-bloque=96.0% | colisiones=3.0%
+  [snn/learning_curve] avoid éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.1 | spikes E ocultas=7.1 Hz | sinapsis=4604
+    progreso 300/500 | éxito train-bloque=94.0% | colisiones=5.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=7.4 | spikes E ocultas=7.5 Hz | sinapsis=4604
+    progreso 400/500 | éxito train-bloque=88.0% | colisiones=11.0%
+  [snn/learning_curve] avoid éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.5 | spikes E ocultas=6.8 Hz | sinapsis=4604
+    progreso 500/500 | éxito train-bloque=89.0% | colisiones=11.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=91.4% | colisiones=8.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.0 | spikes E ocultas=4.3 Hz | sinapsis=4604
+  [snn/retention] avoid éxito=94.7% peligro=5.3% timeout=0.0% pasos=6.6 | spikes E ocultas=6.7 Hz | sinapsis=4604
+  [snn/retention] collect_return éxito=93.3% peligro=6.7% timeout=0.0% pasos=11.9 | spikes E ocultas=6.6 Hz | sinapsis=4604
+  [snn/retention] moving_hazard éxito=88.7% peligro=11.3% timeout=0.0% pasos=6.7 | spikes E ocultas=6.7 Hz | sinapsis=4604
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=11.8 | spikes E ocultas=7.0 Hz | sinapsis=4604
+    progreso 100/500 | éxito train-bloque=83.0% | colisiones=17.0%
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=12.4 | spikes E ocultas=6.5 Hz | sinapsis=4604
+    progreso 200/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=12.0 | spikes E ocultas=6.5 Hz | sinapsis=4604
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] collect_return éxito=92.0% peligro=8.0% timeout=0.0% pasos=12.9 | spikes E ocultas=6.1 Hz | sinapsis=4604
+    progreso 400/500 | éxito train-bloque=82.0% | colisiones=18.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=12.4 | spikes E ocultas=6.4 Hz | sinapsis=4604
+    progreso 500/500 | éxito train-bloque=78.0% | colisiones=22.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=84.6% | colisiones=15.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.7 | spikes E ocultas=3.8 Hz | sinapsis=4604
+  [snn/retention] avoid éxito=93.3% peligro=6.7% timeout=0.0% pasos=6.6 | spikes E ocultas=6.2 Hz | sinapsis=4604
+  [snn/retention] collect_return éxito=84.7% peligro=15.3% timeout=0.0% pasos=11.7 | spikes E ocultas=6.2 Hz | sinapsis=4604
+  [snn/retention] moving_hazard éxito=90.7% peligro=9.3% timeout=0.0% pasos=6.9 | spikes E ocultas=6.3 Hz | sinapsis=4604
+  [snn/learning_curve] moving_hazard éxito=94.0% peligro=6.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.7 Hz | sinapsis=4604
+    progreso 100/500 | éxito train-bloque=86.0% | colisiones=14.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.5 Hz | sinapsis=4604
+    progreso 200/500 | éxito train-bloque=88.0% | colisiones=12.0%
+  [snn/learning_curve] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=5.6 | spikes E ocultas=6.6 Hz | sinapsis=4604
+    progreso 300/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=98.0% peligro=2.0% timeout=0.0% pasos=7.5 | spikes E ocultas=6.3 Hz | sinapsis=4604
+    progreso 400/500 | éxito train-bloque=96.0% | colisiones=4.0%
+  [snn/learning_curve] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.9 Hz | sinapsis=4604
+    progreso 500/500 | éxito train-bloque=90.0% | colisiones=10.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=90.8% | colisiones=9.2% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.0 | spikes E ocultas=4.5 Hz | sinapsis=4604
+  [snn/retention] avoid éxito=92.7% peligro=7.3% timeout=0.0% pasos=6.3 | spikes E ocultas=6.6 Hz | sinapsis=4604
+  [snn/retention] collect_return éxito=90.7% peligro=9.3% timeout=0.0% pasos=11.3 | spikes E ocultas=6.7 Hz | sinapsis=4604
+  [snn/retention] moving_hazard éxito=96.0% peligro=4.0% timeout=0.0% pasos=6.8 | spikes E ocultas=6.6 Hz | sinapsis=4604
+Topología final: 182 neuronas, 4604 sinapsis; creadas=0, podadas=0
+
+=== Semilla 10 ===
+  [random/baseline] navigate éxito=35.3% peligro=0.0% timeout=64.7% pasos=47.8
+  [random/baseline] avoid éxito=32.0% peligro=18.7% timeout=49.3% pasos=41.9
+  [random/baseline] collect_return éxito=7.3% peligro=42.7% timeout=50.0% pasos=41.6
+  [random/baseline] moving_hazard éxito=28.0% peligro=31.3% timeout=40.7% pasos=40.1
+  [snn/baseline] navigate éxito=30.7% peligro=0.0% timeout=69.3% pasos=49.2 | spikes E ocultas=8.0 Hz | sinapsis=4629
+  [snn/baseline] avoid éxito=21.3% peligro=34.0% timeout=44.7% pasos=40.6 | spikes E ocultas=12.3 Hz | sinapsis=4629
+  [snn/baseline] collect_return éxito=6.0% peligro=35.3% timeout=58.7% pasos=45.9 | spikes E ocultas=12.3 Hz | sinapsis=4629
+  [snn/baseline] moving_hazard éxito=18.7% peligro=32.0% timeout=49.3% pasos=41.7 | spikes E ocultas=12.2 Hz | sinapsis=4629
+  [snn/learning_curve] navigate éxito=80.0% peligro=0.0% timeout=20.0% pasos=22.8 | spikes E ocultas=4.1 Hz | sinapsis=4629
+    progreso 100/500 | éxito train-bloque=84.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=9.5 | spikes E ocultas=5.3 Hz | sinapsis=4629
+    progreso 200/500 | éxito train-bloque=97.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.9 | spikes E ocultas=5.3 Hz | sinapsis=4629
+    progreso 300/500 | éxito train-bloque=99.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.7 | spikes E ocultas=6.1 Hz | sinapsis=4629
+    progreso 400/500 | éxito train-bloque=100.0% | colisiones=0.0%
+  [snn/learning_curve] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.9 | spikes E ocultas=5.5 Hz | sinapsis=4629
+    progreso 500/500 | éxito train-bloque=100.0% | colisiones=0.0%
+
+Etapa 1/4: entrenamiento navigate | éxito durante entrenamiento=96.0% | colisiones=0.0% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=8.1 | spikes E ocultas=5.3 Hz | sinapsis=4629
+  [snn/retention] avoid éxito=59.3% peligro=17.3% timeout=23.3% pasos=26.6 | spikes E ocultas=10.6 Hz | sinapsis=4629
+  [snn/retention] collect_return éxito=34.0% peligro=14.0% timeout=52.0% pasos=44.9 | spikes E ocultas=10.5 Hz | sinapsis=4629
+  [snn/retention] moving_hazard éxito=66.0% peligro=14.0% timeout=20.0% pasos=24.6 | spikes E ocultas=10.6 Hz | sinapsis=4629
+  [snn/learning_curve] avoid éxito=86.0% peligro=14.0% timeout=0.0% pasos=9.1 | spikes E ocultas=6.2 Hz | sinapsis=4629
+    progreso 100/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] avoid éxito=80.0% peligro=20.0% timeout=0.0% pasos=9.9 | spikes E ocultas=7.5 Hz | sinapsis=4629
+    progreso 200/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=84.0% peligro=14.0% timeout=2.0% pasos=14.6 | spikes E ocultas=6.7 Hz | sinapsis=4629
+    progreso 300/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] avoid éxito=80.0% peligro=20.0% timeout=0.0% pasos=7.8 | spikes E ocultas=6.6 Hz | sinapsis=4629
+    progreso 400/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] avoid éxito=78.0% peligro=22.0% timeout=0.0% pasos=7.9 | spikes E ocultas=6.9 Hz | sinapsis=4629
+    progreso 500/500 | éxito train-bloque=85.0% | colisiones=15.0%
+
+Etapa 2/4: entrenamiento avoid | éxito durante entrenamiento=90.6% | colisiones=9.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.5 | spikes E ocultas=5.0 Hz | sinapsis=4629
+  [snn/retention] avoid éxito=82.0% peligro=18.0% timeout=0.0% pasos=7.1 | spikes E ocultas=6.7 Hz | sinapsis=4629
+  [snn/retention] collect_return éxito=84.7% peligro=15.3% timeout=0.0% pasos=13.5 | spikes E ocultas=6.7 Hz | sinapsis=4629
+  [snn/retention] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.9 | spikes E ocultas=6.8 Hz | sinapsis=4629
+  [snn/learning_curve] collect_return éxito=82.0% peligro=18.0% timeout=0.0% pasos=11.2 | spikes E ocultas=6.6 Hz | sinapsis=4629
+    progreso 100/500 | éxito train-bloque=92.0% | colisiones=8.0%
+  [snn/learning_curve] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=12.3 | spikes E ocultas=6.7 Hz | sinapsis=4629
+    progreso 200/500 | éxito train-bloque=91.0% | colisiones=9.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=13.1 | spikes E ocultas=6.5 Hz | sinapsis=4629
+    progreso 300/500 | éxito train-bloque=89.0% | colisiones=11.0%
+  [snn/learning_curve] collect_return éxito=90.0% peligro=10.0% timeout=0.0% pasos=12.2 | spikes E ocultas=6.5 Hz | sinapsis=4629
+    progreso 400/500 | éxito train-bloque=83.0% | colisiones=17.0%
+  [snn/learning_curve] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=13.2 | spikes E ocultas=6.6 Hz | sinapsis=4629
+    progreso 500/500 | éxito train-bloque=88.0% | colisiones=12.0%
+
+Etapa 3/4: entrenamiento collect_return | éxito durante entrenamiento=88.6% | colisiones=11.4% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.9 | spikes E ocultas=4.5 Hz | sinapsis=4629
+  [snn/retention] avoid éxito=86.7% peligro=13.3% timeout=0.0% pasos=6.7 | spikes E ocultas=6.7 Hz | sinapsis=4629
+  [snn/retention] collect_return éxito=86.0% peligro=14.0% timeout=0.0% pasos=13.2 | spikes E ocultas=6.6 Hz | sinapsis=4629
+  [snn/retention] moving_hazard éxito=90.7% peligro=9.3% timeout=0.0% pasos=7.1 | spikes E ocultas=6.6 Hz | sinapsis=4629
+  [snn/learning_curve] moving_hazard éxito=90.0% peligro=10.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.5 Hz | sinapsis=4629
+    progreso 100/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=7.4 | spikes E ocultas=6.8 Hz | sinapsis=4629
+    progreso 200/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=88.0% peligro=12.0% timeout=0.0% pasos=6.7 | spikes E ocultas=5.6 Hz | sinapsis=4629
+    progreso 300/500 | éxito train-bloque=94.0% | colisiones=6.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.7 | spikes E ocultas=6.6 Hz | sinapsis=4629
+    progreso 400/500 | éxito train-bloque=93.0% | colisiones=7.0%
+  [snn/learning_curve] moving_hazard éxito=92.0% peligro=8.0% timeout=0.0% pasos=6.1 | spikes E ocultas=6.1 Hz | sinapsis=4629
+    progreso 500/500 | éxito train-bloque=91.0% | colisiones=9.0%
+
+Etapa 4/4: entrenamiento moving_hazard | éxito durante entrenamiento=93.2% | colisiones=6.8% | episodios=500
+  [snn/retention] navigate éxito=100.0% peligro=0.0% timeout=0.0% pasos=7.6 | spikes E ocultas=4.7 Hz | sinapsis=4629
+  [snn/retention] avoid éxito=87.3% peligro=12.7% timeout=0.0% pasos=6.9 | spikes E ocultas=6.4 Hz | sinapsis=4629
+  [snn/retention] collect_return éxito=88.0% peligro=12.0% timeout=0.0% pasos=13.9 | spikes E ocultas=6.5 Hz | sinapsis=4629
+  [snn/retention] moving_hazard éxito=87.3% peligro=12.7% timeout=0.0% pasos=6.5 | spikes E ocultas=6.5 Hz | sinapsis=4629
+Topología final: 182 neuronas, 4629 sinapsis; creadas=0, podadas=0
+
+=== Resumen medio entre semillas ===
+  random | etapa 0 | avoid = 27.7%
+  random | etapa 0 | collect_return = 7.9%
+  random | etapa 0 | moving_hazard = 26.3%
+  random | etapa 0 | navigate = 36.4%
+  snn | etapa 0 | avoid = 20.0%
+  snn | etapa 0 | collect_return = 4.7%
+  snn | etapa 0 | moving_hazard = 22.5%
+  snn | etapa 0 | navigate = 28.1%
+  snn | etapa 1 | avoid = 68.8%
+  snn | etapa 1 | collect_return = 50.7%
+  snn | etapa 1 | moving_hazard = 71.4%
+  snn | etapa 1 | navigate = 99.9%
+  snn | etapa 2 | avoid = 90.0%
+  snn | etapa 2 | collect_return = 85.1%
+  snn | etapa 2 | moving_hazard = 91.0%
+  snn | etapa 2 | navigate = 98.4%
+  snn | etapa 3 | avoid = 91.3%
+  snn | etapa 3 | collect_return = 85.2%
+  snn | etapa 3 | moving_hazard = 91.1%
+  snn | etapa 3 | navigate = 100.0%
+  snn | etapa 4 | avoid = 91.3%
+  snn | etapa 4 | collect_return = 86.6%
+  snn | etapa 4 | moving_hazard = 92.8%
+  snn | etapa 4 | navigate = 100.0%
+
+Experimento terminado en 31.90 s. Resultados: reports/phase2_0_skill_matrix.csv

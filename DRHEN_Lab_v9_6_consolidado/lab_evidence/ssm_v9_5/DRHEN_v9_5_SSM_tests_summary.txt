@@ -1,0 +1,7 @@
+Build: GCC 14.2, C++20, CMake Release
+Targets: ssm_tests, ssm_step_tests, drhen_ssm_bench_v2
+CTest: 2/2 targets passed
+ssm_tests: 15/15 tests passed
+ssm_step_tests: 7/7 configurations passed
+step == forward: max difference 0.000e+00 for all tested configurations including temporal_scale_init=1
+Full training comparison: NOT COMPLETED. 1200-step and 2000-step runs exhausted execution limits before the first seed completed.

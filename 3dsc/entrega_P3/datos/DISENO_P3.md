@@ -1,0 +1,7 @@
+# P3 — PackNet con reparto de capacidad por necesidad (diseño fijado antes de ejecutar)
+Hipótesis a probar (surgida de P2): el fallo de P2 se debe al reparto fijo de capacidad (keep 0,3), no solo al tamaño. Programa `drhen_packnet_p3.cpp` = `drhen_packnet_p2.cpp` + `--keeps` (fracción de pesos libres que conserva cada fase; las fases posteriores usan `--keep`). Todo lo demás idéntico a P2.
+Red: d32·3 capas = 21 520 parámetros (17 424 podables), orden 0,1,2,4,3 (copy-48, copy-128, copia-inversa, recuperación, asociación), poda por magnitud, semillas 101 y 102, 3 000 pasos por fase.
+Cupos objetivo (pesos propios, basados en las redes mínimas de P1): 1 608 / 1 608 / 5 008 / 5 008 y el resto (4 192) para asociación. Fracciones de pesos libres: 0,0923 / 0,1017 / 0,3525 / 0,5443 (= 1 608/17 424; 1 608/15 816; 5 008/14 208; 5 008/9 200).
+Criterios fijados antes de ver resultados:
+- Hipótesis respaldada si, en ambas semillas, las 4 tareas resolubles ≥ 0,95 con olvido 0 y congelado verificado (misma definición de viabilidad que P2). Comparación directa con S21 con reparto 30 % (P2: copia-inversa 0,87/0,93, recuperación 0,94/0,80).
+- Advertencia declarada de antemano: aunque sea viable, esta red (94 150 B) sigue ocupando más que las 4 redes mínimas (52 928 B), porque los 21 520 parámetros incluyen cabezas, embeddings y normas fuera de los pesos podables. P3 prueba la hipótesis de capacidad, no cumple por sí sola el objetivo de memoria.

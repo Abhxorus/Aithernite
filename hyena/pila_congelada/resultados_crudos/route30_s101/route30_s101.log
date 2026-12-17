@@ -1,0 +1,12 @@
+estrategia packnet semilla 101 capas 6 d 32 cabezas 5 parámetros 39808 pasos/fase 3000
+fase 1 (copy-48) entrenada en 138 s: 1.000 0.086 0.048 0.066 0.070  enrutamiento fase 1 listo
+
+fase 2 (copy-128) entrenada en 357 s: 1.000 1.000 0.076 0.044 0.086  enrutamiento fase 2 listo
+
+fase 3 (copia-inversa) entrenada en 122 s: 1.000 1.000 0.968 0.036 0.064  enrutamiento fase 3 listo
+
+fase 4 (asociacion) entrenada en 122 s: 1.000 1.000 0.968 0.515 0.096  enrutamiento fase 4 listo
+
+fase 5 (recuperacion) entrenada en 87 s: 1.000 1.000 0.968 0.515 0.999  enrutamiento fase 5 listo
+
+RESUMEN precisión final media 0.896 olvido medio 0.000 congelado verificado: OK

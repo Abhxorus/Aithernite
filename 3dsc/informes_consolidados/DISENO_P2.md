@@ -1,0 +1,7 @@
+# P2 — PackNet en redes compartidas pequeñas (diseño fijado antes de ejecutar)
+Programa: `drhen_packnet_p2.cpp` = copia de `drhen_freeze_stack.cpp` con tres cambios: `--perm` (orden de aprendizaje; aquí 0,1,2,4,3 = copy-48, copy-128, copia-inversa, recuperación, **asociación al final**), `--sel mag|grad` (criterio de poda: |w| [PackNet original] o importancia de Taylor w²·media(g²) sobre 64 lotes de la tarea recién aprendida) y `--sel-batches`. Todo lo demás igual (keep 0,3 por región, reentrenar 20 % extra, 3 000 pasos por fase, lote 16, lr 3e-3, cabeza propia por tarea, verificación de congelado).
+Redes (5 cabezas incluidas): d16·L4 = 10 576; d16·L6 = 15 056; d32·L3 = 21 520 parámetros; referencia: d32·L6 = 39 808 (PackNet30 original) con el nuevo orden. Criterios: magnitud y gradiente en las tres pequeñas; referencia solo con magnitud. Semillas 101, 102.
+Criterios fijados antes de ver resultados:
+- Viable: en ambas semillas, copy-48, copy-128, copia-inversa y recuperación ≥ 0,95 y olvido 0 con congelado verificado. Asociación se informa aparte (referencias de red sola: 0,54–0,61).
+- Memoria: bytes = 4·N + ceil(3·N/8) (pesos float32 + etiquetas de propiedad de 3 bits). Referencia 4 redes mínimas de P1 = 52 928 B (red de 10 576 → 46 270 B; 15 056 → 65 870 B; 21 520 → 94 150 B); con asociación vía red de 9 488 parámetros: 90 880 B.
+- Gradiente se considera mejor que magnitud solo si lo es en ambas semillas y en al menos 2 de 3 tamaños.

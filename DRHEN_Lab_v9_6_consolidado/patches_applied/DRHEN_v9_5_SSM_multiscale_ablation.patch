@@ -1,0 +1,361 @@
+diff --git a/apps/drhen_ssm_bench_v2.cpp b/apps/drhen_ssm_bench_v2.cpp
+index 9c884fe..91ed7fc 100644
+--- a/apps/drhen_ssm_bench_v2.cpp
++++ b/apps/drhen_ssm_bench_v2.cpp
+@@ -37,7 +37,8 @@ constexpr int kCharW = 32;
+ constexpr int kCharBatch = 32;
+ constexpr int kCopyV = 12;  // 0 sin uso, 1..10 símbolos y ruido, 11 separador
+ constexpr int kCopyM = 8;
+-constexpr int kCopyBatch = 16;
++constexpr int kCopyBatchDefault = 16;
++int g_copy_batch = kCopyBatchDefault;
+ constexpr int kCopyEval = 200;
+ constexpr std::size_t kTrainLen = 36000, kEvalLen = 12000;
+ 
+@@ -67,6 +68,7 @@ double g_warm = 0.1, g_minf = 0.1;     // fracción de calentamiento y tasa mín
+ double g_emb_std = 1.0; bool g_out_rescale = false;
+ int g_checkpoint_stride = 0, g_ssd_chunk_size = 0;
+ int g_batch_threads = 1;
++int g_temporal_scale_init = 0;
+ std::string g_tag = "base";
+ long g_probe = 0;                       // cada cuántos pasos medir exactitud de copia durante el entrenamiento (0 = no)
+ std::vector<std::tuple<std::string, std::uint64_t, long, double>> g_curve;  // etiqueta, semilla, paso, exactitud
+@@ -82,7 +84,8 @@ ssm::LMConfig ssm_cfg(int V, std::size_t target0, std::uint64_t seed) {
+                     for (int N : {4, 6, 8, 12, 16, 24, 32, 48, 64}) {
+                         ssm::LMConfig c;
+                         c.emb_std = g_emb_std; c.out_rescale = g_out_rescale;
+-                        c.checkpoint_stride = g_checkpoint_stride; c.ssd_chunk_size = g_ssd_chunk_size; c.batch_threads = g_batch_threads; c.vocab = V; c.d_model = dm; c.layers = layers; c.heads = heads; c.head_dim = hd; c.state = N; c.conv = 3; c.seed = seed;
++                        c.checkpoint_stride = g_checkpoint_stride; c.ssd_chunk_size = g_ssd_chunk_size;
++                        c.batch_threads = g_batch_threads; c.temporal_scale_init = g_temporal_scale_init; c.vocab = V; c.d_model = dm; c.layers = layers; c.heads = heads; c.head_dim = hd; c.state = N; c.conv = 3; c.seed = seed;
+                         const double p = double(ssm::SSMLM<float>(c).parameter_count());
+                         const double d = std::abs(p - target);
+                         // desempate: preferir la forma del paso 2 (d=32, 4 cabezas, P=8) si empata en cercanía (<0.5 %)
+@@ -246,9 +249,9 @@ Row run_copy(M& model, Arch a, std::uint64_t seed, int d, long steps) {
+     const int sep = kCopyV - 1;
+     drhen::tf::Rng rng(seed * 7919 + std::uint64_t(d) * 31 + 5);
+     const auto t0 = std::chrono::steady_clock::now();
+-    r.skipped = train(model, Schedule{steps, g_lr}, kCopyBatch, L,
++    r.skipped = train(model, Schedule{steps, g_lr}, g_copy_batch, L,
+                       [&](std::vector<int>& x, std::vector<int>& y, std::vector<std::uint8_t>& mask) {
+-                          for (int b = 0; b < kCopyBatch; ++b) {
++                          for (int b = 0; b < g_copy_batch; ++b) {
+                               std::vector<int> z;
+                               z.reserve(copy_len(d));
+                               std::vector<int> s(kCopyM);
+@@ -340,6 +343,9 @@ int main(int argc, char** argv) {
+             else if (a == "--checkpoint-stride") g_checkpoint_stride = std::stoi(next());
+             else if (a == "--ssd-chunk") g_ssd_chunk_size = std::stoi(next());
+             else if (a == "--batch-threads" || a == "--threads") g_batch_threads = std::stoi(next());
++            else if (a == "--copy-batch") g_copy_batch = std::stoi(next());
++            else if (a == "--ssm-temporal-scales") g_temporal_scale_init = 1;
++            else if (a == "--ssm-temporal-scales-no-dr-attenuation") g_temporal_scale_init = 2;
+             else if (a == "--tag") g_tag = next();
+             else if (a == "--probe") g_probe = std::stol(next());
+             else if (a == "--no-char") do_char = false;
+@@ -348,11 +354,11 @@ int main(int argc, char** argv) {
+             else if (a == "--archs") { std::string s = next(); for (char ch : s) archs_arg.push_back(ch == 't' ? Arch::Tiny : ch == 's' ? Arch::Ssm : Arch::Gru); }
+             else if (a == "--rapido") { quick = true; steps = 150; seeds = 1; }
+             else if (a == "--help" || a == "-h") {
+-                std::cout << "Uso: drhen_ssm_bench [--out DIR] [--seeds N] [--steps N] [--rapido]\n";
++                std::cout << "Uso: drhen_ssm_bench_v2 [--out DIR] [--seeds N] [--steps N] [--delays 48] [--archs s] [--copy-batch N] [--ssm-temporal-scales | --ssm-temporal-scales-no-dr-attenuation]\n";
+                 return 0;
+             } else throw std::invalid_argument("Opción desconocida: " + a);
+         }
+-        if (seeds < 1 || steps < 1 || g_batch_threads < 1) throw std::invalid_argument("--seeds, --steps y --batch-threads deben ser >= 1");
++        if (seeds < 1 || steps < 1 || g_batch_threads < 1 || g_copy_batch < 1) throw std::invalid_argument("--seeds, --steps, --batch-threads y --copy-batch deben ser >= 1");
+     } catch (const std::exception& e) { std::cerr << e.what() << "\n"; return 2; }
+ 
+     const std::vector<Arch> archs = archs_arg.empty() ? std::vector<Arch>{Arch::Tiny, Arch::Ssm, Arch::Gru} : archs_arg;
+@@ -362,8 +368,10 @@ int main(int argc, char** argv) {
+ 
+     { auto c = ssm_cfg(kCopyV, tiny_count(kCopyV, copy_len(48) - 1), 1);
+       std::cout << "SSM copy-48: capas " << c.layers << " d " << c.d_model << " cabezas " << c.heads << " P " << c.head_dim << " N " << c.state
+-                << " parámetros " << ssm::SSMLM<float>(c).parameter_count() << " (TinyGPT " << tiny_count(kCopyV, copy_len(48) - 1) << ", presupuesto x" << g_ssm_budget << ", lr " << g_lr << ")\n"; }
+-    std::cout << "Pasos por corrida: " << steps << ", semillas: " << seeds << ", batch_threads: " << g_batch_threads << (quick ? " (modo rápido)" : "") << "\n";
++                << " parámetros " << ssm::SSMLM<float>(c).parameter_count() << " (TinyGPT " << tiny_count(kCopyV, copy_len(48) - 1)
++                << ", presupuesto x" << g_ssm_budget << ", lr " << g_lr
++                << ", inicialización temporal " << (g_temporal_scale_init == 1 ? "multiescala + atenuación dr" : g_temporal_scale_init == 2 ? "multiescala sin atenuación dr" : "base") << ")\n"; }
++    std::cout << "Pasos por corrida: " << steps << ", semillas: " << seeds << ", copy_batch: " << g_copy_batch << ", batch_threads: " << g_batch_threads << (quick ? " (modo rápido)" : "") << "\n";
+     for (std::uint64_t seed = seed0; seed < seed0 + std::uint64_t(seeds); ++seed) {
+         if (do_char) for (Arch a : archs) {
+             std::cout << "charlm  " << arch_name(a) << " semilla " << seed << std::flush;
+@@ -394,7 +402,8 @@ int main(int argc, char** argv) {
+ 
+     std::ostringstream md;
+     md << "# Benchmark SSM frente a TinyGPT y GRU (paso 2, v9.1)\n\n";
+-    md << "Pasos por corrida: " << steps << ". Semillas: " << seeds << ". Tiempo total: " << std::fixed << std::setprecision(0) << total << " s.\n\n";
++    md << "Pasos por corrida: " << steps << ". Semillas: " << seeds << ". Batch copy: " << g_copy_batch << ". Tiempo total: " << std::fixed << std::setprecision(0) << total << " s.\n\n";
++    md << "Inicialización temporal SSM: " << (g_temporal_scale_init == 1 ? "multiescala log-espaciada + atenuación dr" : g_temporal_scale_init == 2 ? "multiescala log-espaciada sin atenuación dr" : "base") << ".\n\n";
+     md << "Tasa de aprendizaje fija (3e-3) para todas las arquitecturas, sin afinar. Parámetros igualados a TinyGPT en cada tarea.\n\n";
+     md << "| Tarea | Arquitectura | Parámetros | Métrica 1 | Métrica 2 |\n|---|---|---|---|---|\n";
+     for (const auto& [task, per] : by)
+diff --git a/include/drhen/ssm/selective_ssm.hpp b/include/drhen/ssm/selective_ssm.hpp
+index 2f54c1b..a09a48c 100644
+--- a/include/drhen/ssm/selective_ssm.hpp
++++ b/include/drhen/ssm/selective_ssm.hpp
+@@ -37,6 +37,8 @@ struct Config {
+     int state = 4;     // N; tamaño del estado por canal
+     int conv = 3;      // K; kernel causal depthwise
+     std::uint64_t seed = 1;
++    // 0 = inicialización original; 1 = escalas temporales log-espaciadas por cabeza.
++    int temporal_scale_init = 0;
+ };
+ 
+ namespace detail {
+@@ -143,7 +145,8 @@ private:
+ template <typename T>
+ SelectiveSSM<T>::SelectiveSSM(const Config& c)
+     : dm_(c.d_model), H_(c.heads), P_(c.head_dim), N_(c.state), K_(c.conv) {
+-    if (dm_ < 1 || H_ < 1 || P_ < 1 || N_ < 1 || K_ < 1)
++    if (dm_ < 1 || H_ < 1 || P_ < 1 || N_ < 1 || K_ < 1 ||
++        c.temporal_scale_init < 0 || c.temporal_scale_init > 2)
+         throw std::invalid_argument("SelectiveSSM: configuración no válida");
+     di_ = H_ * P_;
+     dc_ = di_ + 2 * N_;
+@@ -168,6 +171,31 @@ SelectiveSSM<T>::SelectiveSSM(const Config& c)
+         A_log_[h] = T(std::log(1.0 + rng.uniform() * 15.0));
+     }
+ 
++    if (c.temporal_scale_init == 1 || c.temporal_scale_init == 2) {
++        // Variantes experimentales: repartir las cabezas en escalas temporales log-espaciadas.
++        // La recurrencia sigue siendo exactamente S_t = a_t*S_{t-1} + dt*x*B;
++        // solo cambiamos el punto de partida de A, dt_bias y la proyección que produce dt.
++        // Para dr=0, dt=0.05 y tau=1/(dt*|A|), por lo que el tiempo de decaimiento nominal
++        // cubre de 4 a 64 tokens. El modo 1 atenúa los pesos que generan dr; el modo 2
++        // conserva su escala original para aislar el efecto de la inicialización temporal.
++        constexpr double kDtReference = 0.05;
++        constexpr double kTauMin = 4.0;
++        constexpr double kTauMax = 64.0;
++        const double inv_softplus_dt = kDtReference + std::log(-std::expm1(-kDtReference));
++        const int dr_offset = di_ + dc_;
++        for (int h = 0; h < H_; ++h) {
++            const double fraction = H_ == 1 ? 0.5 : double(h) / double(H_ - 1);
++            const double tau = std::exp(std::log(kTauMin) + fraction * std::log(kTauMax / kTauMin));
++            const double a_mag = 1.0 / (kDtReference * tau);
++            dt_bias_[h] = T(inv_softplus_dt);
++            A_log_[h] = T(std::log(a_mag));
++            if (c.temporal_scale_init == 1) {
++                for (int i = 0; i < dm_; ++i)
++                    W_in_[std::size_t(i) * dp_ + dr_offset + h] *= T(0.1);
++            }
++        }
++    }
++
+     gamma_.assign(di_, T(1));
+     W_out_.resize(std::size_t(di_) * dm_);
+     for (auto& w : W_out_) w = T(rng.normal() / std::sqrt(double(di_)));
+diff --git a/include/drhen/ssm/ssm_lm.hpp b/include/drhen/ssm/ssm_lm.hpp
+index 0fa330e..6991589 100644
+--- a/include/drhen/ssm/ssm_lm.hpp
++++ b/include/drhen/ssm/ssm_lm.hpp
+@@ -42,6 +42,7 @@ struct LMConfig {
+     int checkpoint_stride = 0; // 0 = guardar todos los estados; >0 = checkpointing para backward
+     int ssd_chunk_size = 0;    // 0/1 = scan secuencial; >1 = forma dual SSD dentro de chunks
+     int batch_threads = 1;  // paralelismo opcional entre secuencias del lote
++    int temporal_scale_init = 0; // 0 = base; 1 = multiescala + atenuación dr; 2 = multiescala sin atenuación dr
+     std::uint64_t seed = 1;
+ };
+ 
+@@ -144,7 +145,8 @@ private:
+ template <class T>
+ SSMLM<T>::SSMLM(const LMConfig& c) : c_(c) {
+     if (c.vocab < 2 || c.d_model < 1 || c.layers < 1 || c.heads < 1 || c.head_dim < 1 || c.state < 1 || c.conv < 1 ||
+-        c.checkpoint_stride < 0 || c.ssd_chunk_size < 0 || c.batch_threads < 1)
++        c.checkpoint_stride < 0 || c.ssd_chunk_size < 0 || c.batch_threads < 1 ||
++        c.temporal_scale_init < 0 || c.temporal_scale_init > 2)
+         throw std::invalid_argument("SSMLM: configuración no válida");
+     D_ = c.d_model;
+     di_ = c.heads * c.head_dim;
+@@ -178,7 +180,8 @@ SSMLM<T>::SSMLM(const LMConfig& c) : c_(c) {
+ 
+     blocks_.reserve(c.layers);
+     for (int l = 0; l < c.layers; ++l) {
+-        Config bc{D_, c.heads, c.head_dim, c.state, c.conv, c.seed * 131 + std::uint64_t(l) + 1};
++        Config bc{D_, c.heads, c.head_dim, c.state, c.conv, c.seed * 131 + std::uint64_t(l) + 1,
++                  c.temporal_scale_init};
+         blocks_.emplace_back(bc);
+         B::params()[off_[l].norm + 0] = T(1);
+         for (std::size_t i = 1; i < std::size_t(D_); ++i) B::params()[off_[l].norm + i] = T(1);
+diff --git a/tests/ssm_step_tests.cpp b/tests/ssm_step_tests.cpp
+index 4f5e064..3c594f3 100644
+--- a/tests/ssm_step_tests.cpp
++++ b/tests/ssm_step_tests.cpp
+@@ -5,8 +5,9 @@
+ #include <vector>
+ using namespace drhen;
+ 
+-static int check(int layers, int dm, int H, int P, int N, int K, int L, int seed) {
++static int check(int layers, int dm, int H, int P, int N, int K, int L, int seed, int temporal_scale_init = 0) {
+     ssm::LMConfig c; c.vocab = 12; c.d_model = dm; c.layers = layers; c.heads = H; c.head_dim = P; c.state = N; c.conv = K; c.seed = seed;
++    c.temporal_scale_init = temporal_scale_init;
+     ssm::SSMLM<double> m(c);
+     // Pesos aleatorios algo mayores que el inicio, para que el estado importe.
+     tf::Rng r(99 + seed);
+@@ -34,6 +35,8 @@ int main() {
+     bad += check(2, 32, 4, 4, 8, 2, 30, 4);
+     bad += check(2, 32, 4, 4, 8, 4, 30, 5);
+     bad += check(3, 64, 4, 8, 16, 3, 1, 6);   // un solo token
++    bad += check(3, 64, 4, 8, 16, 3, 60, 7, 1); // multiescala con atenuación dr
++    bad += check(3, 64, 4, 8, 16, 3, 60, 8, 2); // multiescala sin atenuación dr
+     std::printf(bad ? "%d prueba(s) fallida(s)\n" : "step == forward en todas las pruebas\n", bad);
+     return bad;
+ }
+diff --git a/tests/ssm_tests.cpp b/tests/ssm_tests.cpp
+index 997b47d..09b4038 100644
+--- a/tests/ssm_tests.cpp
++++ b/tests/ssm_tests.cpp
+@@ -173,6 +173,103 @@ TEST(configuracion_invalida_lanza) {
+     CHECK(lanzo);
+ }
+ 
++// La inicialización multiescala conserva el número de parámetros y crea tiempos nominales distintos por cabeza.
++TEST(inicializacion_multiescala_reparte_tiempos_temporales) {
++    Config base_cfg{6, 3, 2, 3, 3, 71, 0};
++    Config multi_cfg = base_cfg;
++    multi_cfg.temporal_scale_init = 1;
++    SelectiveSSM<double> base(base_cfg), multi(multi_cfg);
++    auto gb = base.param_groups();
++    auto gm = multi.param_groups();
++
++    std::size_t base_count = 0, multi_count = 0;
++    for (std::size_t i = 0; i < gb.size(); ++i) {
++        base_count += gb[i].first->size();
++        multi_count += gm[i].first->size();
++    }
++    CHECK(base_count == multi_count);
++
++    const int di = base.d_inner();
++    const int dc = base.d_conv();
++    const int dp = 2 * di + 2 * 3 + 3;
++    const int dr_offset = di + dc;
++    for (int i = 0; i < 6; ++i)
++        for (int j = 0; j < dp; ++j) {
++            const std::size_t idx = std::size_t(i) * dp + j;
++            const double expected = j >= dr_offset ? (*gb[0].first)[idx] * 0.1 : (*gb[0].first)[idx];
++            CHECK_NEAR((*gm[0].first)[idx], expected, 1e-14);
++        }
++
++    constexpr double dt_ref = 0.05;
++    for (int h = 0; h < 3; ++h) {
++        const double tau_expected = h == 0 ? 4.0 : h == 1 ? 16.0 : 64.0;
++        const double dt0 = std::log1p(std::exp((*gm[3].first)[h]));
++        const double amag = std::exp((*gm[4].first)[h]);
++        const double tau_actual = 1.0 / (dt0 * amag);
++        CHECK_NEAR(dt0, dt_ref, 1e-12);
++        CHECK_NEAR(tau_actual, tau_expected, 1e-10);
++    }
++}
++
++// El modo multiescala del modelo completo mantiene el presupuesto y produce logits/gradientes finitos.
++TEST(inicializacion_multiescala_sin_atenuacion_aísla_el_efecto_de_dr) {
++    Config base_cfg{6, 3, 2, 3, 3, 71, 0};
++    Config with_cfg = base_cfg; with_cfg.temporal_scale_init = 1;
++    Config without_cfg = base_cfg; without_cfg.temporal_scale_init = 2;
++    SelectiveSSM<double> base(base_cfg), with_atten(with_cfg), without_atten(without_cfg);
++    const auto gb = base.param_groups();
++    const auto gw = with_atten.param_groups();
++    const auto gn = without_atten.param_groups();
++
++    for (std::size_t group = 0; group < gb.size(); ++group) {
++        CHECK(gb[group].first->size() == gw[group].first->size());
++        CHECK(gb[group].first->size() == gn[group].first->size());
++    }
++    const int di = base.d_inner();
++    const int dc = base.d_conv();
++    const int dp = 2 * di + 2 * 3 + 3;
++    const int dr_offset = di + dc;
++    for (int i = 0; i < 6; ++i) {
++        for (int j = 0; j < dp; ++j) {
++            const std::size_t idx = std::size_t(i) * dp + j;
++            const double original = (*gb[0].first)[idx];
++            const double attenuated = j >= dr_offset ? original * 0.1 : original;
++            CHECK_NEAR((*gw[0].first)[idx], attenuated, 1e-14);
++            CHECK_NEAR((*gn[0].first)[idx], original, 1e-14);
++        }
++    }
++    for (std::size_t h = 0; h < 3; ++h) {
++        CHECK_NEAR((*gw[3].first)[h], (*gn[3].first)[h], 1e-14);
++        CHECK_NEAR((*gw[4].first)[h], (*gn[4].first)[h], 1e-14);
++    }
++}
++
++TEST(lm_multiescala_mantiene_presupuesto_y_estabilidad) {
++    drhen::ssm::LMConfig base_cfg;
++    base_cfg.vocab = 7; base_cfg.d_model = 12; base_cfg.layers = 2; base_cfg.heads = 3;
++    base_cfg.head_dim = 4; base_cfg.state = 5; base_cfg.conv = 3; base_cfg.seed = 173;
++    base_cfg.checkpoint_stride = 4; base_cfg.batch_threads = 2;
++    auto multi_cfg = base_cfg;
++    multi_cfg.temporal_scale_init = 1;
++    drhen::ssm::SSMLM<double> base(base_cfg), multi(multi_cfg);
++    CHECK(base.parameter_count() == multi.parameter_count());
++    CHECK(base.params().size() == multi.params().size());
++
++    const int Bn = 3, Tn = 11;
++    drhen::tf::Rng rng(991);
++    std::vector<int> x(Bn * Tn), y(Bn * Tn);
++    for (auto& v : x) v = int(rng.below(base_cfg.vocab));
++    for (auto& v : y) v = int(rng.below(base_cfg.vocab));
++    std::vector<std::uint8_t> mask(Bn * Tn, 1);
++    base.zero_grad(); multi.zero_grad();
++    const double lb = base.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    const double lm = multi.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    CHECK(std::isfinite(lb) && std::isfinite(lm));
++    multi.backward();
++    for (double v : multi.logits()) CHECK(std::isfinite(v));
++    for (double v : multi.grads()) CHECK(std::isfinite(v));
++}
++
+ // Gradiente del modelo completo (embeddings, norma previa, bloques, norma final y cabeza) frente a diferencias finitas.
+ TEST(lm_gradiente_coincide_con_diferencias_finitas_doble) {
+     drhen::ssm::LMConfig c;
+@@ -323,4 +420,50 @@ TEST(lm_ssd_checkpoint_equivale_al_forward_backward_completo) {
+     CHECK(opt.training_cache_bytes() < ref.training_cache_bytes());
+ }
+ 
++TEST(lm_multiescala_sin_atenuacion_produce_gradientes_finitos) {
++    drhen::ssm::LMConfig c;
++    c.vocab = 5; c.d_model = 4; c.layers = 1; c.heads = 2; c.head_dim = 2;
++    c.state = 2; c.conv = 2; c.seed = 812; c.temporal_scale_init = 2;
++    drhen::ssm::SSMLM<double> m(c);
++    const int Bn = 1, Tn = 4;
++    const std::vector<int> x{1, 2, 3, 4};
++    const std::vector<int> y{2, 3, 4, 1};
++    const std::vector<std::uint8_t> mask(Bn * Tn, 1);
++    m.zero_grad();
++    const double loss = m.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    m.backward();
++    CHECK(std::isfinite(loss));
++    for (double g : m.grads()) CHECK(std::isfinite(g));
++}
++
++TEST(lm_multiescala_gradiente_coincide_con_diferencias_finitas) {
++    drhen::ssm::LMConfig c;
++    c.vocab = 5; c.d_model = 4; c.layers = 1; c.heads = 2; c.head_dim = 2;
++    c.state = 2; c.conv = 2; c.seed = 811; c.temporal_scale_init = 1;
++    drhen::ssm::SSMLM<double> m(c);
++    const int Bn = 1, Tn = 4;
++    const std::vector<int> x{1, 2, 3, 4};
++    const std::vector<int> y{2, 3, 4, 1};
++    const std::vector<std::uint8_t> mask(Bn * Tn, 1);
++    m.zero_grad();
++    m.forward(x.data(), y.data(), Bn, Tn, mask.data());
++    m.backward();
++    const auto analytic = m.grads();
++    const double h = 1e-6;
++    double worst = 0.0;
++    for (std::size_t i = 0; i < m.params().size(); ++i) {
++        const double original = m.params()[i];
++        m.params()[i] = original + h;
++        const double lp = m.forward(x.data(), y.data(), Bn, Tn, mask.data());
++        m.params()[i] = original - h;
++        const double lm = m.forward(x.data(), y.data(), Bn, Tn, mask.data());
++        m.params()[i] = original;
++        const double fd = (lp - lm) / (2.0 * h);
++        const double err = std::fabs(analytic[i] - fd) /
++            std::max(1.0, std::max(std::fabs(analytic[i]), std::fabs(fd)));
++        worst = std::max(worst, err);
++    }
++    CHECK(worst < 1e-6);
++}
++
+ int main() { return check::run_all(); }

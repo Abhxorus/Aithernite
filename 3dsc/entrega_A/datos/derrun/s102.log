@@ -1,0 +1,8 @@
+semilla 102 n=39808 prunables=34848 presupuesto K=7320 (PackNet30 asigno 7320 a T2)
+Z0 entrenado en 199 s: T1 1.0000 | T2 (cabeza 0) 0.0000 | T2 (cabeza 1 sin entrenar) 0.0925
+Z1[cabeza] K=0 modificados 0 | Z1 en T1 1.0000 | Z1 en T2 0.2637 | 612 s | integridad 111111
+Z1[grad] K=7320 modificados 7320 | Z1 en T1 0.1187 | Z1 en T2 1.0000 | 635 s | integridad 111111
+Z1[mag] K=7344 modificados 7344 | Z1 en T1 0.7625 | Z1 en T2 1.0000 | 629 s | integridad 111111
+Z1[rand] K=7344 modificados 7344 | Z1 en T1 0.6613 | Z1 en T2 1.0000 | 638 s | integridad 111111
+Z1[anti] K=7320 modificados 7320 | Z1 en T1 0.4281 | Z1 en T2 1.0000 | 631 s | integridad 111111
+Z1[full] K=0 modificados 0 | Z1 en T1 0.3050 | Z1 en T2 1.0000 | 622 s | integridad 111111

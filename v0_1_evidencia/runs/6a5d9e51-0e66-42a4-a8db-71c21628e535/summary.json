@@ -1,0 +1,13 @@
+{
+  "session_id": "6a5d9e51-0e66-42a4-a8db-71c21628e535",
+  "environment": "vizdoom",
+  "mode": "evaluation",
+  "episodes": 1,
+  "total_steps": 12,
+  "total_reward": 45.0,
+  "mean_reward_per_episode": 45.0,
+  "started_at": 1796671289.0617626,
+  "finished_at": 1796671290.5274913,
+  "model_id": "ppo-cnn-visual-baseline",
+  "seed": 12345
+}

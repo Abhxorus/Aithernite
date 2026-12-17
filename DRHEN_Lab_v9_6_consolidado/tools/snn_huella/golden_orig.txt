@@ -1,0 +1,5 @@
+reports/model_a.bin train=acfb04220784c57e eval=5cf0a62ef87f71e2
+reports/growth_exploratory_smoke/model_D.bin train=a68b70f0a1ed9143 eval=0a8c4750da36d81d
+reports/size_evolution_gated_5seeds/models/model_seed_003_large.bin train=58c5044b01664e9b eval=d73ad0c9622dd824
+fresh train=25d7551b45aed47a
+evo train=3f47535ca8668799 neurons=688 syn=7519

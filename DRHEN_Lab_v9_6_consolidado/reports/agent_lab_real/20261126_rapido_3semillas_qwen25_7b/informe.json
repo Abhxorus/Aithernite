@@ -1,0 +1,237 @@
+{
+ "flujo": {
+  "C0": {
+   "n": 30,
+   "exito": 0.4,
+   "primer_intento": 0.0,
+   "turnos_medios": 4.1,
+   "turnos_en_exito": 2.8333333333333335,
+   "tokens_gen": 649.9666666666667,
+   "tokens_prompt": 4484.066666666667,
+   "seg_modelo": 14.1243,
+   "contexto_chars": 0.0,
+   "denegadas": 1,
+   "sin_formato": 0
+  },
+  "C1": {
+   "n": 30,
+   "exito": 0.6666666666666666,
+   "primer_intento": 0.0,
+   "turnos_medios": 3.8666666666666667,
+   "turnos_en_exito": 3.3,
+   "tokens_gen": 670.4666666666667,
+   "tokens_prompt": 4568.1,
+   "seg_modelo": 14.548833333333333,
+   "contexto_chars": 340.96666666666664,
+   "denegadas": 1,
+   "sin_formato": 0
+  },
+  "C3": {
+   "n": 30,
+   "exito": 0.5666666666666667,
+   "primer_intento": 0.06666666666666667,
+   "turnos_medios": 3.7,
+   "turnos_en_exito": 2.7058823529411766,
+   "tokens_gen": 670.6333333333333,
+   "tokens_prompt": 4589.533333333334,
+   "seg_modelo": 14.551233333333332,
+   "contexto_chars": 384.03333333333336,
+   "denegadas": 0,
+   "sin_formato": 0
+  }
+ },
+ "sondeo_visto": {
+  "C0": {
+   "n": 12,
+   "exito": 0.5,
+   "primer_intento": 0.0,
+   "turnos_medios": 3.75,
+   "turnos_en_exito": 2.5,
+   "tokens_gen": 457.3333333333333,
+   "tokens_prompt": 3530.25,
+   "seg_modelo": 10.026333333333334,
+   "contexto_chars": 0.0,
+   "denegadas": 0,
+   "sin_formato": 0
+  },
+  "C1": {
+   "n": 12,
+   "exito": 0.4166666666666667,
+   "primer_intento": 0.0,
+   "turnos_medios": 3.9166666666666665,
+   "turnos_en_exito": 2.4,
+   "tokens_gen": 628.75,
+   "tokens_prompt": 4618.0,
+   "seg_modelo": 13.676416666666666,
+   "contexto_chars": 375.5833333333333,
+   "denegadas": 0,
+   "sin_formato": 0
+  },
+  "C3": {
+   "n": 12,
+   "exito": 0.4166666666666667,
+   "primer_intento": 0.16666666666666666,
+   "turnos_medios": 3.9166666666666665,
+   "turnos_en_exito": 2.4,
+   "tokens_gen": 554.9166666666666,
+   "tokens_prompt": 4838.666666666667,
+   "seg_modelo": 12.163333333333334,
+   "contexto_chars": 516.9166666666666,
+   "denegadas": 0,
+   "sin_formato": 0
+  }
+ },
+ "sondeo_transf": {
+  "C0": {
+   "n": 6,
+   "exito": 0.6666666666666666,
+   "primer_intento": 0.0,
+   "turnos_medios": 4.5,
+   "turnos_en_exito": 4.25,
+   "tokens_gen": 886.6666666666666,
+   "tokens_prompt": 5892.833333333333,
+   "seg_modelo": 19.287333333333333,
+   "contexto_chars": 0.0,
+   "denegadas": 0,
+   "sin_formato": 0
+  },
+  "C1": {
+   "n": 6,
+   "exito": 0.8333333333333334,
+   "primer_intento": 0.0,
+   "turnos_medios": 4.0,
+   "turnos_en_exito": 3.8,
+   "tokens_gen": 964.0,
+   "tokens_prompt": 5434.333333333333,
+   "seg_modelo": 20.6995,
+   "contexto_chars": 408.6666666666667,
+   "denegadas": 0,
+   "sin_formato": 0
+  },
+  "C3": {
+   "n": 6,
+   "exito": 0.6666666666666666,
+   "primer_intento": 0.0,
+   "turnos_medios": 4.0,
+   "turnos_en_exito": 3.5,
+   "tokens_gen": 1021.6666666666666,
+   "tokens_prompt": 5469.5,
+   "seg_modelo": 21.878666666666664,
+   "contexto_chars": 465.3333333333333,
+   "denegadas": 0,
+   "sin_formato": 0
+  }
+ },
+ "comparaciones": {
+  "flujo": [
+   {
+    "a": "C1",
+    "b": "C0",
+    "n": 30,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "mejor": 0,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C0",
+    "n": 30,
+    "dif": 0.06666666666666667,
+    "lo": 0.0,
+    "hi": 0.16666666666666666,
+    "mejor": 2,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C1",
+    "n": 30,
+    "dif": 0.06666666666666667,
+    "lo": 0.0,
+    "hi": 0.16666666666666666,
+    "mejor": 2,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   }
+  ],
+  "sondeo_visto": [
+   {
+    "a": "C1",
+    "b": "C0",
+    "n": 12,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "mejor": 0,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C0",
+    "n": 12,
+    "dif": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.4166666666666667,
+    "mejor": 2,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C1",
+    "n": 12,
+    "dif": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.4166666666666667,
+    "mejor": 2,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   }
+  ],
+  "sondeo_transf": [
+   {
+    "a": "C1",
+    "b": "C0",
+    "n": 6,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "mejor": 0,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C0",
+    "n": 6,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "mejor": 0,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   },
+   {
+    "a": "C3",
+    "b": "C1",
+    "n": 6,
+    "dif": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "mejor": 0,
+    "peor": 0,
+    "veredicto": "sin diferencia demostrable"
+   }
+  ]
+ },
+ "diagnostico": [
+  "**Revisión estática:** 22 intentos de código rechazados antes de ejecutarse: 22 por errores de sintaxis del modelo, 0 por imports o nombres no permitidos.",
+  "**Velocidad medida:** ~46.1 tokens/s de generación (mediana). Si es < 8, el modelo probablemente se desborda a RAM del sistema: elige uno más pequeño."
+ ],
+ "simulado": false
+}

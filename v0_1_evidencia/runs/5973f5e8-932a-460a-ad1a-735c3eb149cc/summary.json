@@ -1,0 +1,13 @@
+{
+  "session_id": "5973f5e8-932a-460a-ad1a-735c3eb149cc",
+  "environment": "vizdoom",
+  "mode": "evaluation",
+  "episodes": 1,
+  "total_steps": 75,
+  "total_reward": -385.0,
+  "mean_reward_per_episode": -385.0,
+  "started_at": 1796669017.2574122,
+  "finished_at": 1796669026.0606666,
+  "model_id": "random-baseline",
+  "seed": 12345
+}

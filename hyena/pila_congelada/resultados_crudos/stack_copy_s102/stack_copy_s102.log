@@ -1,0 +1,7 @@
+estrategia stack semilla 102 capas 6 d 32 cabezas 5 parámetros 39808 pasos/fase 3000
+fase 1 (copy-48) entrenada en 29 s: 1.000 0.108 0.034 0.000 0.092
+fase 2 (copy-128) entrenada en 136 s: 1.000 1.000 0.057 0.040 0.051
+fase 3 (copia-inversa) entrenada en 58 s: 1.000 1.000 0.866 0.005 0.092
+fase 4 (asociacion) entrenada en 74 s: 1.000 1.000 0.866 0.372 0.108
+fase 5 (recuperacion) entrenada en 79 s: 1.000 1.000 0.866 0.372 0.467
+RESUMEN precisión final media 0.741 olvido medio 0.000 congelado verificado: OK

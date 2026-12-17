@@ -1,0 +1,9 @@
+capas=1 d=16 H=2 P=4 N=4 K=3 L=40  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=60  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=1 L=30  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=2 L=30  max|diff|=0.000e+00  OK
+capas=2 d=32 H=4 P=4 N=8 K=4 L=30  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=1  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=60  max|diff|=0.000e+00  OK
+capas=3 d=64 H=4 P=8 N=16 K=3 L=60  max|diff|=0.000e+00  OK
+step == forward en todas las pruebas

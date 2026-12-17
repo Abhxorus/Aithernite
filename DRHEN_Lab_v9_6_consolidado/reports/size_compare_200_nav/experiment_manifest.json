@@ -1,0 +1,13 @@
+{
+  "experiment": "hidden_size_navigation",
+  "task": "navigate",
+  "seed": 1,
+  "episodes_per_group": 200,
+  "rolling_window": 25,
+  "structural_plasticity": false,
+  "world": {"width": 8, "height": 8, "max_steps": 60},
+  "groups": [
+    {"group": "small", "hidden_e": 40, "hidden_i": 10, "initial_neurons": 82, "initial_synapses": 836, "model": "model_small.bin"},
+    {"group": "large", "hidden_e": 240, "hidden_i": 60, "initial_neurons": 332, "initial_synapses": 16477, "model": "model_large.bin"}
+  ]
+}

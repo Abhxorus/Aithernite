@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-11-12 22:37:15",
+ "sistema": "Linux-6.18.44-fc-v445-x86_64-with-glibc2.39",
+ "python": "3.13.18",
+ "cpu": "x86_64",
+ "simulado": true,
+ "modelo": {
+  "base_url": "mock",
+  "nombre": "mock",
+  "temperatura": 0.2,
+  "max_tokens": 1200,
+  "timeout_s": 600,
+  "no_think": false,
+  "extra": {}
+ },
+ "sandbox": {
+  "modo": "local",
+  "permitir_sin_aislamiento": true
+ },
+ "cpu_logicas": 2,
+ "gpu": "nvidia-smi no encontrado"
+}

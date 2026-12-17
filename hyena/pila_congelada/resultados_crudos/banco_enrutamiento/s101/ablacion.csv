@@ -1,0 +1,11 @@
+semilla,tarea,pesos_de,pesos_ablacionados,precision_completa,precision_sin_k,precision_control_aleatorio
+101,copy-128,copy-48,10476,1,0.089375,0.150625
+101,copia-inversa,copy-48,10476,0.97625,0.086875,0.1
+101,copia-inversa,copy-128,7320,0.97625,0.11,0.08625
+101,asociacion,copy-48,10476,0.54375,0.09875,0.0925
+101,asociacion,copy-128,7320,0.54375,0.10125,0.0875
+101,asociacion,copia-inversa,5130,0.54375,0.10375,0.10375
+101,recuperacion,copy-48,10476,1,0.086875,0.085625
+101,recuperacion,copy-128,7320,1,0.100625,0.095625
+101,recuperacion,copia-inversa,5130,1,0.095,0.095
+101,recuperacion,asociacion,3588,1,0.130625,0.08875
