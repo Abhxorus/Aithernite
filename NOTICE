@@ -1,0 +1,16 @@
+Aithernite
+Copyright 2026 Abhxorus
+
+Este producto incluye software desarrollado en el proyecto Aithernite
+(antes D.R.H.E.N.), https://github.com/Abhxorus/Aithernite
+
+Si redistribuyes este software o trabajos derivados, conserva este aviso
+y el aviso de copyright, como exige la licencia Apache-2.0 (seccion 4).
+Si usas los resultados o el codigo en un trabajo academico, citalo con
+CITATION.cff.
+
+Componentes de terceros (cada uno con su propia licencia; ver
+docs/LICENCIAS_Y_AVISOS.md y REFERENCIAS.md):
+  - SFML 3.1.0
+  - Dear ImGui
+  - imgui-SFML
